@@ -1,4 +1,21 @@
 services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: discodeit
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - backend
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d db_project" ]
+      interval: 5s
+      retries: 10
+
   app:
     build: .
     image: discodeit:local
@@ -7,7 +24,7 @@ services:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
       SERVER_PORT: "80"
 
-      SPRING_DATASOURCE_URL: jdbc:postgresql://${SPRING_DATASOURCE_URL:-host.docker.internal}:5432/discodeit
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
       SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-chichi}
       SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-vmflwma1!}
 
@@ -24,12 +41,20 @@ services:
       AWS_S3_PRESIGNED_URL_EXPIRATION: ${AWS_S3_PRESIGNED_URL_EXPIRATION:-600}
 
       JVM_OPTS: ${JVM_OPTS:-}
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
       - "8081:80"
     volumes:
       - binary-content:/app/storage
+    networks:
+      - backend
 
 
 volumes:
   binary-content:
   postgres-data:
+
+networks:
+  backend:
