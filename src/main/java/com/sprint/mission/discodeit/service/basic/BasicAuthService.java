@@ -9,6 +9,7 @@ import com.sprint.mission.discodeit.repository.*;
 import com.sprint.mission.discodeit.service.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -23,11 +24,12 @@ public class BasicAuthService implements AuthService {
   private final UserRepository users;
   private final UserStatusRepository statuses;
   private final UserMapper userMapper;
+  private final PasswordEncoder passwordEncoder;
 
   public UserDto login(LoginRequest request) {
     log.info("로그인 입력 정보 : userName : {} ", request.username());
     Optional<User> result = users.findByUsername(request.username());
-    if (result.isEmpty() || !result.get().getPassword().equals(request.password())) {
+    if (result.isEmpty() || !passwordEncoder.matches(request.password(), result.get().getPassword())) {
       throw new InvalidCredentialsException(request.username());
     }
     User user = result.get();

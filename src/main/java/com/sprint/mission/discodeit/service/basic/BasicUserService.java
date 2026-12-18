@@ -12,6 +12,7 @@ import com.sprint.mission.discodeit.service.*;
 import com.sprint.mission.discodeit.storage.BinaryContentStorage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import java.time.*;
 import java.util.*;
@@ -28,6 +29,7 @@ public class BasicUserService implements UserService {
   private final UserStatusRepository statuses;
   private final UserMapper userMapper;
   private final BinaryContentStorage binaryContentStorage;
+  private final PasswordEncoder passwordEncoder;
 
   public UserDto create(UserCreateRequest request, BinaryContentCreateRequest profile) {
     log.info("유저 생성 요청 : username = {}, userEmail = {}, profile = {}", request.username(),
@@ -43,7 +45,8 @@ public class BasicUserService implements UserService {
     if (image != null) {
       binaries.save(image);
     }
-    User user = new User(request.username(), request.email(), request.password(),
+    User user = new User(request.username(), request.email(),
+        passwordEncoder.encode(request.password()),
         image == null ? null : image);
     UserStatus status = new UserStatus(user, Instant.now());
     user.setStatus(status);
@@ -88,7 +91,9 @@ public class BasicUserService implements UserService {
       binaries.save(image);
     }
     // 2. DTO의 새 값을 기존 User에 반영합니다.
-    user.update(request.newUsername(), request.newEmail(), request.newPassword());
+    String newPassword = request.newPassword() == null ? null
+        : passwordEncoder.encode(request.newPassword());
+    user.update(request.newUsername(), request.newEmail(), newPassword);
     if (image != null) {
       user.replaceProfile(image);
     }

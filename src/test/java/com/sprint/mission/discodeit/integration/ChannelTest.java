@@ -1,6 +1,7 @@
 package com.sprint.mission.discodeit.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -54,7 +55,7 @@ class ChannelTest {
           "description": "channelDesc"
         }
         """;
-    MvcResult result = mockMvc.perform(post("/api/channels/public")
+    MvcResult result = mockMvc.perform(post("/api/channels/public").with(csrf())
             .contentType(MediaType.APPLICATION_JSON)
             .content(json))
         .andExpect(status().isCreated())
@@ -77,7 +78,7 @@ class ChannelTest {
         MediaType.APPLICATION_JSON_VALUE,
         json.getBytes(StandardCharsets.UTF_8)
     );
-    MvcResult result = mockMvc.perform(multipart("/api/users")
+    MvcResult result = mockMvc.perform(multipart("/api/users").with(csrf())
             .file(request))
         .andExpect(status().isCreated())
         .andReturn();
@@ -98,7 +99,7 @@ class ChannelTest {
         }
         """;
     // when & then
-    MvcResult result = mockMvc.perform(post("/api/channels/public")
+    MvcResult result = mockMvc.perform(post("/api/channels/public").with(csrf())
             .contentType(MediaType.APPLICATION_JSON)
             .content(json))
         .andExpect(status().isCreated())
@@ -124,7 +125,7 @@ class ChannelTest {
         }
         """.formatted(userId1, userId2);
     // when & then
-    MvcResult result = mockMvc.perform(post("/api/channels/private")
+    MvcResult result = mockMvc.perform(post("/api/channels/private").with(csrf())
             .contentType(MediaType.APPLICATION_JSON)
             .content(json))
         .andExpect(status().isCreated())
@@ -147,7 +148,7 @@ class ChannelTest {
         }
         """;
     // when & then
-    mockMvc.perform(patch("/api/channels/{channelId}", channelId)
+    mockMvc.perform(patch("/api/channels/{channelId}", channelId).with(csrf())
             .contentType(MediaType.APPLICATION_JSON)
             .content(json))
         .andExpect(status().isOk())
@@ -174,7 +175,7 @@ class ChannelTest {
         }
         """.formatted(invalidName);
     // when & then
-    mockMvc.perform(patch("/api/channels/{channelId}", channelId)
+    mockMvc.perform(patch("/api/channels/{channelId}", channelId).with(csrf())
             .contentType(MediaType.APPLICATION_JSON)
             .content(json))
         .andExpect(status().isBadRequest())
@@ -189,7 +190,7 @@ class ChannelTest {
     // given
     UUID channelId = createPublicChannel();
     // when & then
-    mockMvc.perform(delete("/api/channels/{channelId}", channelId))
+    mockMvc.perform(delete("/api/channels/{channelId}", channelId).with(csrf()))
         .andExpect(status().isNoContent());
 
     entityManager.flush();

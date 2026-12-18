@@ -25,7 +25,7 @@ RUN if ! command -v curl >/dev/null 2>&1; then yum install -y curl; fi \
     && rm -rf /var/cache/yum /var/cache/dnf
 
 ENV PROJECT_NAME=discodeit \
-    PROJECT_VERSION=1.2-M8 \
+    PROJECT_VERSION=2.0-M9 \
     JVM_OPTS="" \
     SERVER_PORT=80
 

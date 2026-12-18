@@ -26,6 +26,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.Optional;
@@ -54,6 +55,10 @@ class BasicUserServiceTest {
   UserMapper userMapper;
   @Mock
   BinaryContentStorage binaryContentStorage;
+  @Mock
+  UserStatusRepository userStatusRepository;
+  @Mock
+  PasswordEncoder passwordEncoder;
 
   @InjectMocks
   BasicUserService userService;

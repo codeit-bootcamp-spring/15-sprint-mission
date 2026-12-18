@@ -2,6 +2,7 @@ package com.sprint.mission.discodeit.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
@@ -65,7 +66,7 @@ class MessageTest {
         MediaType.APPLICATION_JSON_VALUE,
         json.getBytes(StandardCharsets.UTF_8)
     );
-    MvcResult result = mockMvc.perform(multipart("/api/users")
+    MvcResult result = mockMvc.perform(multipart("/api/users").with(csrf())
             .file(request))
         .andExpect(status().isCreated())
         .andReturn();
@@ -81,7 +82,7 @@ class MessageTest {
           "description": "channelDesc"
         }
         """;
-    MvcResult result = mockMvc.perform(post("/api/channels/public")
+    MvcResult result = mockMvc.perform(post("/api/channels/public").with(csrf())
             .contentType(MediaType.APPLICATION_JSON)
             .content(json))
         .andExpect(status().isCreated())
@@ -105,7 +106,7 @@ class MessageTest {
         MediaType.APPLICATION_JSON_VALUE,
         json.getBytes(StandardCharsets.UTF_8)
     );
-    MvcResult result = mockMvc.perform(multipart("/api/messages")
+    MvcResult result = mockMvc.perform(multipart("/api/messages").with(csrf())
             .file(request))
         .andExpect(status().isCreated())
         .andReturn();
@@ -134,7 +135,7 @@ class MessageTest {
     // given
     long beforeCount = messageRepository.count();
     // when & then
-    mockMvc.perform(multipart("/api/messages"))
+    mockMvc.perform(multipart("/api/messages").with(csrf()))
         .andExpect(status().isBadRequest());
     assertThat(messageRepository.count()).isEqualTo(beforeCount);
   }
@@ -152,7 +153,7 @@ class MessageTest {
         }
         """;
     // when & then
-    mockMvc.perform(patch("/api/messages/{messageId}", messageId)
+    mockMvc.perform(patch("/api/messages/{messageId}", messageId).with(csrf())
             .contentType(MediaType.APPLICATION_JSON)
             .content(json))
         .andExpect(status().isOk())
@@ -176,7 +177,7 @@ class MessageTest {
         }
         """;
     // when & then
-    mockMvc.perform(patch("/api/messages/{messageId}", messageId)
+    mockMvc.perform(patch("/api/messages/{messageId}", messageId).with(csrf())
             .contentType(MediaType.APPLICATION_JSON)
             .content(json))
         .andExpect(status().isNotFound());
@@ -191,7 +192,7 @@ class MessageTest {
     UUID channelId = createChannel();
     UUID messageId = createMessage(authorId, channelId);
     // when & then
-    mockMvc.perform(delete("/api/messages/{messageId}", messageId))
+    mockMvc.perform(delete("/api/messages/{messageId}", messageId).with(csrf()))
         .andExpect(status().isNoContent());
 
     entityManager.flush();
