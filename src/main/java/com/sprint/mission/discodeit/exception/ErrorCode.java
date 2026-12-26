@@ -15,8 +15,7 @@ public enum ErrorCode {
 
     MESSAGE_NOT_FOUND(HttpStatus.NOT_FOUND,"MESSAGE_01","메세지를 찾을 수 없습니다."),
 
-    LOGIN_FAILED_USERNAME(HttpStatus.UNAUTHORIZED,"LOGIN_01","로그인 실패 계정이 없습니다."),
-    LOGIN_FAILED_PASSWORD(HttpStatus.UNAUTHORIZED,"LOGIN_02","로그인 실패 비밀번호가 일치하지 않습니다."),
+    LOGIN_FAILED(HttpStatus.UNAUTHORIZED, "LOGIN_01", "사용자 이름 또는 비밀번호가 일치하지 않습니다."),
 
     USER_STATUS_NOT_FOUND(HttpStatus.NOT_FOUND,"USER_STATUS_01","유저정보를 찾을 수 없습니다."),
 
