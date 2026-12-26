@@ -48,7 +48,7 @@ public class UserController {
     )
     @ApiResponses({
             @ApiResponse(
-                    responseCode = "201",
+                    responseCode = "200",
                     description = "유저 등록 성공"
             ),
             @ApiResponse(
@@ -82,8 +82,7 @@ public class UserController {
 
         UserDto userDto = userService.create(userCreateRequest, binaryRequest);
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(userDto);
+        return ResponseEntity.ok(userDto);
     }
 
     //유저 수정

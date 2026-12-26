@@ -10,10 +10,9 @@ import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.NoSuchElementException;
 
 @Slf4j
 @Service
@@ -21,6 +20,7 @@ import java.util.NoSuchElementException;
 public class BasicAuthService implements AuthService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final PasswordEncoder passwordEncoder;
 
 
     @Override
@@ -29,7 +29,7 @@ public class BasicAuthService implements AuthService {
         User user;
         user=userRepository.findByUsername(loginRequest.username())
                 .orElseThrow(() -> new LoginFailedUsernameException());
-        if(!user.getPassword().equals(loginRequest.password())){
+        if (!passwordEncoder.matches(loginRequest.password(), user.getPassword())) {
             throw new LoginFailedPasswordException();
         }
 

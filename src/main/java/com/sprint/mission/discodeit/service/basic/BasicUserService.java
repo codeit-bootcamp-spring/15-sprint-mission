@@ -18,6 +18,7 @@ import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.storage.BinaryContentStorage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,6 +36,7 @@ public class BasicUserService implements UserService {
     private final BinaryContentRepository binaryContentRepository;
     private final BinaryContentStorage binaryContentStorage;
     private final UserMapper userMapper;
+    private final PasswordEncoder passwordEncoder;
 
     @Transactional
     @Override
@@ -62,7 +64,8 @@ public class BasicUserService implements UserService {
                 })
                 .orElse(null);
 
-        User user = new User(userCreateRequest.email(),userCreateRequest.password(),userCreateRequest.username(),profile);
+        String encodedPassword = passwordEncoder.encode(userCreateRequest.password());
+        User user = new User(userCreateRequest.email(), encodedPassword, userCreateRequest.username(), profile);
         UserStatus userStatus = new UserStatus(user, Instant.now());
         userRepository.save(user);
         userStatusRepository.save(userStatus);
@@ -113,7 +116,9 @@ public class BasicUserService implements UserService {
         email = userUpdateRequest.newEmail() == null ? user.getEmail() : userUpdateRequest.newEmail();
 
 
-        password = userUpdateRequest.newPassword() == null ? user.getPassword() : userUpdateRequest.newPassword();
+        password = userUpdateRequest.newPassword() == null
+                ? user.getPassword()
+                : passwordEncoder.encode(userUpdateRequest.newPassword());
         name = userUpdateRequest.newUsername() == null ? user.getUsername() : userUpdateRequest.newUsername();
 
 
