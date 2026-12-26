@@ -14,6 +14,7 @@ logging:
   level:
     com.sprint.mission.discodeit: DEBUG
     org.hibernate.orm.jdbc.bind: TRACE
+    org.springframework.security: TRACE
 
 management:
   info:
