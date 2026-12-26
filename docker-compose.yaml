@@ -3,32 +3,24 @@ services:
     build: .
     container_name: discodeit-kmg
     environment:
-      SPRING_PROFILES_ACTIVE: prod
-      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
-      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
-      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
-      SPRING_JPA_HIBERNATE_DDL_AUTO: ${SPRING_JPA_HIBERNATE_DDL_AUTO}
-      STORAGE_TYPE: ${STORAGE_TYPE:-local}
-      STORAGE_LOCAL_ROOT_PATH: ${STORAGE_LOCAL_ROOT_PATH:-/app/file-data-map/BinaryContentStorage}
-      AWS_S3_ACCESS_KEY: ${AWS_S3_ACCESS_KEY:-}
-      AWS_S3_SECRET_KEY: ${AWS_S3_SECRET_KEY:-}
-      AWS_S3_REGION: ${AWS_S3_REGION:-}
-      AWS_S3_BUCKET: ${AWS_S3_BUCKET:-}
-      AWS_S3_PRESIGNED_URL_EXPIRATION: ${AWS_S3_PRESIGNED_URL_EXPIRATION:-300}
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/discodeit
     ports:
       - "8081:80"
     volumes:
-      - binary-content:${STORAGE_LOCAL_ROOT_PATH:-/app/file-data-map/BinaryContentStorage}
+      - binary-content:/app/file-data-map/BinaryContentStorage
     depends_on:
       db:
         condition: service_healthy
 
   db:
     image: postgres:16
+    ports:
+      - "127.0.0.1:5432:5432"
     environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME}
-      POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      POSTGRES_DB: discodeit
+      POSTGRES_USER: discodeit_user
+      POSTGRES_PASSWORD: discodeit1234
     volumes:
       - postgres-data:/var/lib/postgresql/data
       - ./src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
