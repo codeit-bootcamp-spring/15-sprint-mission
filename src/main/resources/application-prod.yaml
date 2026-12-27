@@ -23,3 +23,7 @@ management:
   info:
     env:
       enabled: false
+
+discodeit:
+  admin:
+    password: admin1234!
