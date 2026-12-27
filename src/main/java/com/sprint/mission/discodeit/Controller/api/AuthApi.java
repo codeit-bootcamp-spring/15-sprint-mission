@@ -2,6 +2,7 @@ package com.sprint.mission.discodeit.controller.api;
 
 import com.sprint.mission.discodeit.dto.data.UserDto;
 import com.sprint.mission.discodeit.dto.request.LoginRequest;
+import org.springframework.security.web.csrf.CsrfToken;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -33,4 +34,8 @@ public interface AuthApi {
   ResponseEntity<UserDto> login(
       @Parameter(description = "로그인 정보") LoginRequest loginRequest
   );
+
+  @Operation(summary = "CSRF 토큰 발급")
+  @ApiResponse(responseCode = "203", description = "CSRF 토큰 발급 성공")
+  ResponseEntity<Void> getCsrfToken(@Parameter(hidden = true) CsrfToken csrfToken);
 } 
