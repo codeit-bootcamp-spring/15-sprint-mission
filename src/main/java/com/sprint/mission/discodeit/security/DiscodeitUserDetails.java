@@ -25,4 +25,15 @@ public class DiscodeitUserDetails implements UserDetails {
   public Collection<? extends GrantedAuthority> getAuthorities() {
     return List.of(new SimpleGrantedAuthority("ROLE_" + userDto.role().name()));
   }
+
+  @Override
+  public boolean equals(Object o) {
+    return o instanceof DiscodeitUserDetails other
+        && userDto.id().equals(other.userDto.id());
+  }
+
+  @Override
+  public int hashCode() {
+    return userDto.id().hashCode();
+  }
 }
