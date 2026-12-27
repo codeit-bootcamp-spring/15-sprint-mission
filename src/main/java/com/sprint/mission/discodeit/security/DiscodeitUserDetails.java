@@ -7,6 +7,7 @@ import java.util.Objects;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 // 인증 정보(Principal)에 담을 사용자 정보: UserDto와 (해시된) 비밀번호
@@ -19,8 +20,8 @@ public class DiscodeitUserDetails implements UserDetails {
 
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
-    // 권한(Role)은 아직 도입 전이므로 비워 둡니다.
-    return List.of();
+    // hasRole("ADMIN")은 "ROLE_ADMIN" 권한을 찾으므로 접두사를 붙입니다.
+    return List.of(new SimpleGrantedAuthority("ROLE_" + userDto.role()));
   }
 
   @Override

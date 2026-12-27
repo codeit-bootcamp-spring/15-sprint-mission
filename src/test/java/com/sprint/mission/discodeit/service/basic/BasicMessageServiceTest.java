@@ -19,6 +19,7 @@ import com.sprint.mission.discodeit.dto.MessageUpdateRequest;
 import com.sprint.mission.discodeit.dto.PrivateChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.PublicChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.UserDto;
+import com.sprint.mission.discodeit.entity.base.Role;
 import com.sprint.mission.discodeit.dto.response.PageResponse;
 import com.sprint.mission.discodeit.entity.base.Message;
 import com.sprint.mission.discodeit.entity.base.User;
@@ -83,7 +84,7 @@ class BasicMessageServiceTest {
     MessageCreateRequest messageCreateRequest = new MessageCreateRequest(channelId, authorId,
         "content");
     Message message = new Message("content", channel, user, List.of());
-    UserDto userDto = new UserDto(authorId, "username", "user@naver.com", null, true);
+    UserDto userDto = new UserDto(authorId, "username", "user@naver.com", null, true, Role.USER);
     MessageDto messageDto = new MessageDto(UUID.randomUUID(), Instant.now(), Instant.now(),
         "content", channelId, userDto, null);
     given(channelRepository.existsById(channelId)).willReturn(true);
@@ -120,7 +121,7 @@ class BasicMessageServiceTest {
     UUID authorId = UUID.randomUUID();
     UUID channelId = UUID.randomUUID();
     User user = new User("username", "user@naver.com", "password", null);
-    UserDto userDto = new UserDto(authorId, "username", "user@naver.com", null, true);
+    UserDto userDto = new UserDto(authorId, "username", "user@naver.com", null, true, Role.USER);
     Channel channel = new Channel(ChannelType.PUBLIC, "channelName", "channelDesc");
     Message message = new Message("content", channel, user, List.of());
     MessageDto dto = new MessageDto(messageId, null, null, "newContent", channelId, userDto,

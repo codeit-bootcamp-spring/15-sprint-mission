@@ -41,6 +41,8 @@ services:
       AWS_S3_PRESIGNED_URL_EXPIRATION: ${AWS_S3_PRESIGNED_URL_EXPIRATION:-600}
 
       JVM_OPTS: ${JVM_OPTS:-}
+
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin1234}
     depends_on:
       db:
         condition: service_healthy

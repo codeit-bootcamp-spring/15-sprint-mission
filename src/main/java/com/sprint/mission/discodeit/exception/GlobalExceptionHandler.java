@@ -8,6 +8,7 @@ import java.util.NoSuchElementException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -55,6 +56,15 @@ public class GlobalExceptionHandler {
   @ExceptionHandler(NoSuchElementException.class)
   public ResponseEntity<ErrorResponse> noSuchElementHandler(NoSuchElementException e) {
     return build(HttpStatus.NOT_FOUND, "NO_CONTENTS", e, new HashMap<>());
+  }
+
+  // @PreAuthorize에서 거절된 경우 (없으면 아래 Exception 핸들러가 500으로 처리함)
+  @ExceptionHandler(AccessDeniedException.class)
+  public ResponseEntity<ErrorResponse> handleAccessDenied(AccessDeniedException e) {
+    ErrorCode errorCode = ErrorCode.ACCESS_DENIED;
+    return ResponseEntity.status(errorCode.getHttpStatus()).body(new ErrorResponse(
+        Instant.now(), errorCode.getHttpStatus().value(), errorCode.getCode(),
+        errorCode.getMessage(), e.getClass().getSimpleName(), new HashMap<>()));
   }
 
   @ExceptionHandler(Exception.class)

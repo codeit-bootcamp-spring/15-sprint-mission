@@ -14,3 +14,8 @@ logging:
   level:
     root: info
     com.sprint.mission.discodeit: debug
+
+# 개발 환경 전용 어드민 기본 비밀번호 (운영에서는 ADMIN_PASSWORD 환경변수만 사용)
+discodeit:
+  admin:
+    password: ${ADMIN_PASSWORD:admin1234}

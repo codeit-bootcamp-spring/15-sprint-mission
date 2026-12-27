@@ -17,10 +17,10 @@ import org.springframework.data.repository.query.Param;
 @Repository
 public interface MessageRepository extends JpaRepository<Message, UUID> {
 
-  @EntityGraph(attributePaths = {"author", "author.profile", "author.status"})
+  @EntityGraph(attributePaths = {"author", "author.profile"})
   Slice<Message> findAllByChannelId(UUID channelId, Pageable pageable);
 
-  @EntityGraph(attributePaths = {"author", "author.profile", "author.status"})
+  @EntityGraph(attributePaths = {"author", "author.profile"})
   Slice<Message> findAllByChannelIdAndCreatedAtLessThan(UUID channelId, Instant cursor,
       Pageable pageable);
 

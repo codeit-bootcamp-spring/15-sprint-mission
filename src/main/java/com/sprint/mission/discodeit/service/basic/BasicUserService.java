@@ -14,7 +14,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import java.time.*;
 import java.util.*;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,7 +25,6 @@ public class BasicUserService implements UserService {
 
   private final UserRepository users;
   private final BinaryContentRepository binaries;
-  private final UserStatusRepository statuses;
   private final UserMapper userMapper;
   private final BinaryContentStorage binaryContentStorage;
   private final PasswordEncoder passwordEncoder;
@@ -48,8 +46,6 @@ public class BasicUserService implements UserService {
     User user = new User(request.username(), request.email(),
         passwordEncoder.encode(request.password()),
         image == null ? null : image);
-    UserStatus status = new UserStatus(user, Instant.now());
-    user.setStatus(status);
     users.save(user);
     log.info("유저 생성 완료 : userId = {}, userName = {}, userEmail = {}", user.getId(),
         user.getUsername(), user.getEmail());
@@ -115,12 +111,7 @@ public class BasicUserService implements UserService {
     if (user.getProfile() != null) {
       binaries.deleteById(user.getProfile().getId());
     }
-    // 3. 접속 상태의 ID는 사용자 ID와 다릅니다.
-    Optional<UserStatus> status = statuses.findByUserId(id);
-    if (status.isPresent()) {
-      statuses.deleteById(status.get().getId());
-    }
-    // 4. 관련 데이터 정리 후 사용자를 삭제합니다.
+    // 3. 관련 데이터 정리 후 사용자를 삭제합니다.
     users.deleteById(id);
     log.info("유저 삭제 완료 : userId = {}", id);
   }

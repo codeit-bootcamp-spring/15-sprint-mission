@@ -1,8 +1,9 @@
 package com.sprint.mission.discodeit.entity.base;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
@@ -28,14 +29,14 @@ public class User extends BaseUpdatableEntity {
   @Column(length = 60, nullable = false)
   private String password;
 
+  @Enumerated(EnumType.STRING)
+  @Column(length = 20, nullable = false)
+  private Role role;
+
   @OneToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "profile_id", unique = true)
   @OnDelete(action = OnDeleteAction.SET_NULL)
   private BinaryContent profile;
-
-  // entity/base/User.java
-  @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-  private UserStatus status;
 
 
   public User(String username, String email, String password, BinaryContent profile) {
@@ -43,6 +44,12 @@ public class User extends BaseUpdatableEntity {
     this.email = email;
     this.password = password;
     this.profile = profile;
+    // 가입하는 모든 사용자의 기본 권한
+    this.role = Role.USER;
+  }
+
+  public void updateRole(Role role) {
+    this.role = role;
   }
 
   public void update(String username, String email, String password) {
@@ -59,9 +66,5 @@ public class User extends BaseUpdatableEntity {
 
   public void replaceProfile(BinaryContent profile) {
     this.profile = profile;
-  }
-
-  public void setStatus(UserStatus status) {
-    this.status = status;
   }
 }

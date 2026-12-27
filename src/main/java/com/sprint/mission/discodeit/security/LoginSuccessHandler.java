@@ -2,7 +2,6 @@ package com.sprint.mission.discodeit.security;
 
 import com.sprint.mission.discodeit.dto.UserDto;
 import com.sprint.mission.discodeit.service.UserService;
-import com.sprint.mission.discodeit.service.UserStatusService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -23,15 +22,13 @@ public class LoginSuccessHandler implements AuthenticationSuccessHandler {
 
   private final ObjectMapper objectMapper;
   private final UserService userService;
-  private final UserStatusService userStatusService;
 
   @Override
   public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
       Authentication authentication) throws IOException {
     DiscodeitUserDetails principal = (DiscodeitUserDetails) authentication.getPrincipal();
 
-    // 기존 로그인 로직처럼 접속 상태(마지막 활동 시간)를 갱신하고, 갱신된 정보로 응답합니다.
-    userStatusService.updateByUserId(principal.getUserDto().id());
+    // 세션이 등록된 뒤의 정보(online)를 내려주기 위해 다시 조회합니다.
     UserDto userDto = userService.find(principal.getUserDto().id());
 
     log.info("로그인 성공 : userName = {}", userDto.username());

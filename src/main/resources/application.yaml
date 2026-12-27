@@ -39,6 +39,11 @@ logging:
     console: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{20} : %msg%n"
 
 discodeit:
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    email: ${ADMIN_EMAIL:admin@discodeit.com}
+    # 비어 있으면 어드민 계정을 만들지 않음
+    password: ${ADMIN_PASSWORD:}
   storage:
     type: ${STORAGE_TYPE:local}
     local:
