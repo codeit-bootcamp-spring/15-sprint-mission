@@ -98,6 +98,7 @@ public class BasicUserService implements UserService {
     return userDtos;
   }
 
+  @PreAuthorize("#userId == principal.userDto.id()")   // 추가
   @Transactional
   @Override
   public UserDto update(UUID userId, UserUpdateRequest userUpdateRequest,
@@ -144,6 +145,7 @@ public class BasicUserService implements UserService {
     return userMapper.toDto(user);
   }
 
+  @PreAuthorize("#userId == principal.userDto.id()")   // 추가
   @Transactional
   @Override
   public void delete(UUID userId) {
