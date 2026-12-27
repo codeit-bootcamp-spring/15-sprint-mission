@@ -44,6 +44,9 @@ discodeit:
     email: ${ADMIN_EMAIL:admin@discodeit.com}
     # 비어 있으면 어드민 계정을 만들지 않음
     password: ${ADMIN_PASSWORD:}
+  remember-me:
+    # remember-me 쿠키 서명 키. 비어 있으면 재시작할 때마다 바뀜
+    key: ${REMEMBER_ME_KEY:}
   storage:
     type: ${STORAGE_TYPE:local}
     local:

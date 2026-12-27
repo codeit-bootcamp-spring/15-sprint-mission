@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.integration;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasItems;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
@@ -23,6 +24,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -39,6 +41,8 @@ public class UserTest {
 
   @Autowired
   private MockMvc mockMvc;
+  @Autowired
+  private UserDetailsService userDetailsService;
   @Autowired
   private UserRepository userRepository;
 
@@ -129,7 +133,8 @@ public class UserTest {
     // given
     UUID userId = createUser("user01", "user01@naver.com");
     // when & then
-    mockMvc.perform(delete("/api/users/{userId}", userId).with(csrf()))
+    mockMvc.perform(delete("/api/users/{userId}", userId).with(csrf())
+            .with(user(userDetailsService.loadUserByUsername("user01"))))
         .andExpect(status().isNoContent());
     assertThat(userRepository.existsById(userId)).isFalse();
   }

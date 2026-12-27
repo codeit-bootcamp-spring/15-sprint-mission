@@ -43,6 +43,7 @@ services:
       JVM_OPTS: ${JVM_OPTS:-}
 
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin1234}
+      REMEMBER_ME_KEY: ${REMEMBER_ME_KEY:-discodeit-dev-remember-me-key}
     depends_on:
       db:
         condition: service_healthy

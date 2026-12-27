@@ -13,6 +13,7 @@ import com.sprint.mission.discodeit.storage.BinaryContentStorage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import java.util.*;
 import org.springframework.transaction.annotation.Transactional;
@@ -67,6 +68,7 @@ public class BasicUserService implements UserService {
     return result;
   }
 
+  @PreAuthorize("#userId == principal.userDto.id")
   public UserDto update(UUID userId, UserUpdateRequest request,
       BinaryContentCreateRequest profile) {
     log.info("유저 정보 수정 요청 : userId = {}, newUserName = {}, newUserEmail = {}, profile = {}", userId,
@@ -102,6 +104,7 @@ public class BasicUserService implements UserService {
     return userDto;
   }
 
+  @PreAuthorize("#id == principal.userDto.id")
   public void delete(UUID id) {
     log.info("유저 삭제 요청 : userId = {}", id);
     // 1. 사용자에게 연결된 프로필 ID를 확보합니다.

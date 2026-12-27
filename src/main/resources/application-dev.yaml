@@ -19,3 +19,5 @@ logging:
 discodeit:
   admin:
     password: ${ADMIN_PASSWORD:admin1234}
+  remember-me:
+    key: ${REMEMBER_ME_KEY:discodeit-dev-remember-me-key}

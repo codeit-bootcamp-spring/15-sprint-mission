@@ -5,6 +5,7 @@ import com.sprint.mission.discodeit.security.JsonAuthenticationEntryPoint;
 import com.sprint.mission.discodeit.security.JsonSessionExpiredStrategy;
 import com.sprint.mission.discodeit.security.LoginFailureHandler;
 import com.sprint.mission.discodeit.security.LoginSuccessHandler;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -17,6 +18,7 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.session.SessionRegistry;
 import org.springframework.security.core.session.SessionRegistryImpl;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -38,8 +40,18 @@ public class SecurityConfig {
       JsonAuthenticationEntryPoint authenticationEntryPoint,
       JsonAccessDeniedHandler accessDeniedHandler,
       JsonSessionExpiredStrategy sessionExpiredStrategy,
-      SessionRegistry sessionRegistry) throws Exception {
+      SessionRegistry sessionRegistry,
+      UserDetailsService userDetailsService,
+      @Value("${discodeit.remember-me.key:}") String rememberMeKey) throws Exception {
     http
+        // 로그인 요청의 remember-me=true면 쿠키를 발급하고, 세션이 없을 때 그 쿠키로 자동 로그인
+        .rememberMe(remember -> {
+          remember.userDetailsService(userDetailsService);
+          // 키가 없으면 서버가 뜰 때마다 임의의 키를 사용(재시작하면 기존 쿠키는 무효)
+          if (!rememberMeKey.isBlank()) {
+            remember.key(rememberMeKey);
+          }
+        })
         // 쿠키 기반 CSRF 토큰 저장소(HttpOnly=false)와 SPA용 처리기를 한번에 설정
         .csrf(csrf -> csrf.spa())
         // 로그인 처리를 SecurityFilterChain(UsernamePasswordAuthenticationFilter)이 담당
