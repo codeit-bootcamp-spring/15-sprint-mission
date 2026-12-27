@@ -26,6 +26,8 @@ import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.web.session.HttpSessionEventPublisher;
 import org.springframework.security.web.util.matcher.NegatedRequestMatcher;
+import com.sprint.mission.discodeit.security.DiscodeitUserDetailsService;
+import org.springframework.beans.factory.annotation.Value;
 
 @Configuration
 @EnableWebSecurity
@@ -40,7 +42,9 @@ public class SecurityConfig {
       RestAuthenticationEntryPoint authenticationEntryPoint,
       RestAccessDeniedHandler accessDeniedHandler,
       SessionRegistry sessionRegistry,
-      RestSessionExpiredStrategy sessionExpiredStrategy
+      RestSessionExpiredStrategy sessionExpiredStrategy,
+      DiscodeitUserDetailsService userDetailsService,
+      @Value("${discodeit.remember-me.key}") String rememberMeKey
   ) throws Exception {
     http
         .csrf(csrf -> csrf
@@ -79,6 +83,11 @@ public class SecurityConfig {
                 .sessionRegistry(sessionRegistry)
                 .expiredSessionStrategy(sessionExpiredStrategy)
             )
+        )
+        .rememberMe(remember -> remember
+            .key(rememberMeKey)
+            .tokenValiditySeconds(60 * 60 * 24 * 14)   // 14일
+            .userDetailsService(userDetailsService)
         );
 
     return http.build();

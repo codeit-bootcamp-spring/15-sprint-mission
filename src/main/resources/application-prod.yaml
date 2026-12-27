@@ -25,5 +25,7 @@ management:
       enabled: false
 
 discodeit:
+  remember-me:
+    key: discodeit-dev-remember-me-key
   admin:
     password: admin1234!

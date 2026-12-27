@@ -47,6 +47,8 @@ info:
       max-request-size: ${spring.servlet.multipart.maxRequestSize}
 
 discodeit:
+  remember-me:
+    key: ${REMEMBER_ME_KEY}
   admin:
     username: ${ADMIN_USERNAME:admin}
     email: ${ADMIN_EMAIL:admin@discodeit.com}
