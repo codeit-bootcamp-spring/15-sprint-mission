@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.sprint.mission.discodeit.service.basic.BasicMessageServiceTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-27T05:33:09.336Z" hostname="DESKTOP-QVVKKT4" time="0.112">
+  <properties/>
+  <testcase name="채널별 메시지 목록 조회 성공" classname="com.sprint.mission.discodeit.service.basic.BasicMessageServiceTest" time="0.086"/>
+  <testcase name="메시지 삭제 성공" classname="com.sprint.mission.discodeit.service.basic.BasicMessageServiceTest" time="0.002"/>
+  <testcase name="메시지 생성 성공" classname="com.sprint.mission.discodeit.service.basic.BasicMessageServiceTest" time="0.006"/>
+  <testcase name="존재하지 않는 메시지 수정 시도 시 실패" classname="com.sprint.mission.discodeit.service.basic.BasicMessageServiceTest" time="0.003"/>
+  <testcase name="존재하지 않는 메시지 조회 시 실패" classname="com.sprint.mission.discodeit.service.basic.BasicMessageServiceTest" time="0.003"/>
+  <testcase name="메시지 조회 성공" classname="com.sprint.mission.discodeit.service.basic.BasicMessageServiceTest" time="0.001"/>
+  <testcase name="존재하지 않는 메시지 삭제 시도 시 실패" classname="com.sprint.mission.discodeit.service.basic.BasicMessageServiceTest" time="0.002"/>
+  <testcase name="존재하지 않는 채널에 메시지 생성 시도 시 실패" classname="com.sprint.mission.discodeit.service.basic.BasicMessageServiceTest" time="0.003"/>
+  <testcase name="메시지 수정 성공" classname="com.sprint.mission.discodeit.service.basic.BasicMessageServiceTest" time="0.001"/>
+  <testcase name="존재하지 않는 작성자로 메시지 생성 시도 시 실패" classname="com.sprint.mission.discodeit.service.basic.BasicMessageServiceTest" time="0.004"/>
+  <system-out><![CDATA[26-12-27 14:33:09.424 [Test worker] DEBUG c.s.m.d.s.basic.BasicMessageService  [ |  | ] - 메시지 삭제 시작: id=9f0555be-67eb-4504-98cc-7bd3f031dd25
+26-12-27 14:33:09.425 [Test worker] INFO  c.s.m.d.s.basic.BasicMessageService  [ |  | ] - 메시지 삭제 완료: id=9f0555be-67eb-4504-98cc-7bd3f031dd25
+26-12-27 14:33:09.428 [Test worker] DEBUG c.s.m.d.s.basic.BasicMessageService  [ |  | ] - 메시지 생성 시작: request=MessageCreateRequest[content=test message, channelId=a2ff7166-f00f-476b-8720-79ba70822b72, authorId=efb1e996-b60b-405d-94f9-fa47f1084370]
+26-12-27 14:33:09.431 [Test worker] INFO  c.s.m.d.s.basic.BasicMessageService  [ |  | ] - 메시지 생성 완료: id=null, channelId=a2ff7166-f00f-476b-8720-79ba70822b72
+26-12-27 14:33:09.433 [Test worker] DEBUG c.s.m.d.s.basic.BasicMessageService  [ |  | ] - 메시지 수정 시작: id=0671085a-6de3-41b7-8bb5-f9a98689ce4b, request=MessageUpdateRequest[newContent=new content]
+26-12-27 14:33:09.440 [Test worker] DEBUG c.s.m.d.s.basic.BasicMessageService  [ |  | ] - 메시지 삭제 시작: id=9830c27f-327e-4cf3-bdeb-d55b168f7264
+26-12-27 14:33:09.443 [Test worker] DEBUG c.s.m.d.s.basic.BasicMessageService  [ |  | ] - 메시지 생성 시작: request=MessageCreateRequest[content=test message, channelId=02ff7786-b232-4a8f-84bb-ff83ba37f46b, authorId=19d83e8e-7942-42f3-ae0c-867081aee83a]
+26-12-27 14:33:09.444 [Test worker] DEBUG c.s.m.d.s.basic.BasicMessageService  [ |  | ] - 메시지 수정 시작: id=19b75eaf-8fbf-4a50-bc88-e6e41867db6d, request=MessageUpdateRequest[newContent=updated content]
+26-12-27 14:33:09.445 [Test worker] INFO  c.s.m.d.s.basic.BasicMessageService  [ |  | ] - 메시지 수정 완료: id=19b75eaf-8fbf-4a50-bc88-e6e41867db6d, channelId=f294630e-984b-4122-bee0-7d32a29faf59
+26-12-27 14:33:09.448 [Test worker] DEBUG c.s.m.d.s.basic.BasicMessageService  [ |  | ] - 메시지 생성 시작: request=MessageCreateRequest[content=test message, channelId=fc655e74-17be-4adc-ab5a-8e3adb082460, authorId=8acbd2c7-754f-4fbd-8f5d-baac17fe29ad]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

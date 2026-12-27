@@ -1,0 +1,1085 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.sprint.mission.discodeit.repository.ReadStatusRepositoryTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-27T05:33:08.343Z" hostname="DESKTOP-QVVKKT4" time="0.196">
+  <properties/>
+  <testcase name="채널의 모든 읽음 상태를 삭제할 수 있다" classname="com.sprint.mission.discodeit.repository.ReadStatusRepositoryTest" time="0.043"/>
+  <testcase name="사용자 ID로 모든 읽음 상태를 조회할 수 있다" classname="com.sprint.mission.discodeit.repository.ReadStatusRepositoryTest" time="0.032"/>
+  <testcase name="존재하지 않는 읽음 상태에 대해 false를 반환한다" classname="com.sprint.mission.discodeit.repository.ReadStatusRepositoryTest" time="0.028"/>
+  <testcase name="사용자 ID와 채널 ID로 읽음 상태 존재 여부를 확인할 수 있다" classname="com.sprint.mission.discodeit.repository.ReadStatusRepositoryTest" time="0.026"/>
+  <testcase name="채널 ID로 모든 읽음 상태를 사용자 정보와 함께 조회할 수 있다" classname="com.sprint.mission.discodeit.repository.ReadStatusRepositoryTest" time="0.03"/>
+  <system-out><![CDATA[26-12-27 14:33:08.344 [Test worker] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils [ |  | ] - Could not detect default configuration classes for test class [com.sprint.mission.discodeit.repository.ReadStatusRepositoryTest]: ReadStatusRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+26-12-27 14:33:08.346 [Test worker] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper [ |  | ] - Found @SpringBootConfiguration com.sprint.mission.discodeit.DiscodeitApplication for test class com.sprint.mission.discodeit.repository.ReadStatusRepositoryTest
+26-12-27 14:33:08.346 [Test worker] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils [ |  | ] - Could not detect default configuration classes for test class [com.sprint.mission.discodeit.repository.ReadStatusRepositoryTest]: ReadStatusRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+26-12-27 14:33:08.348 [Test worker] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper [ |  | ] - Found @SpringBootConfiguration com.sprint.mission.discodeit.DiscodeitApplication for test class com.sprint.mission.discodeit.repository.ReadStatusRepositoryTest
+26-12-27 14:33:08.374 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        binary_contents
+        (content_type, created_at, file_name, size, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        binary_contents
+        (content_type, created_at, file_name, size, id) 
+    values
+        (?, ?, ?, ?, ?)
+26-12-27 14:33:08.374 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:VARCHAR) <- [image/jpeg]
+26-12-27 14:33:08.374 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.369953400Z]
+26-12-27 14:33:08.374 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [profile.jpg]
+26-12-27 14:33:08.374 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:BIGINT) <- [1024]
+26-12-27 14:33:08.374 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [854bd1cf-9d8d-49bf-9068-518b259c23a7]
+26-12-27 14:33:08.375 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        users
+        (created_at, email, password, profile_id, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (created_at, email, password, profile_id, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.375 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.369953400Z]
+26-12-27 14:33:08.375 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [user1@example.com]
+26-12-27 14:33:08.375 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [password123!@#]
+26-12-27 14:33:08.375 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:UUID) <- [854bd1cf-9d8d-49bf-9068-518b259c23a7]
+26-12-27 14:33:08.375 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.369953400Z]
+26-12-27 14:33:08.375 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:VARCHAR) <- [user1]
+26-12-27 14:33:08.375 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (7:UUID) <- [bb482c23-5305-43bb-8a04-cf917573f5a8]
+26-12-27 14:33:08.375 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        user_statuses
+        (created_at, last_active_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        user_statuses
+        (created_at, last_active_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.370955100Z]
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.369953400Z]
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.370955100Z]
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:UUID) <- [bb482c23-5305-43bb-8a04-cf917573f5a8]
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [f3d57a10-a71e-4342-8da3-473db6418084]
+26-12-27 14:33:08.376 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        binary_contents
+        (content_type, created_at, file_name, size, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        binary_contents
+        (content_type, created_at, file_name, size, id) 
+    values
+        (?, ?, ?, ?, ?)
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:VARCHAR) <- [image/jpeg]
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.370955100Z]
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [profile.jpg]
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:BIGINT) <- [1024]
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [5417e651-21ad-4ed5-bcb5-c371c849c546]
+26-12-27 14:33:08.376 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        users
+        (created_at, email, password, profile_id, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (created_at, email, password, profile_id, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.370955100Z]
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [user2@example.com]
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [password123!@#]
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:UUID) <- [5417e651-21ad-4ed5-bcb5-c371c849c546]
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.370955100Z]
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:VARCHAR) <- [user2]
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (7:UUID) <- [1eec9945-09c9-4732-9c88-270966aeb682]
+26-12-27 14:33:08.376 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        user_statuses
+        (created_at, last_active_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        user_statuses
+        (created_at, last_active_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+26-12-27 14:33:08.376 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.370955100Z]
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.370955100Z]
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.370955100Z]
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:UUID) <- [1eec9945-09c9-4732-9c88-270966aeb682]
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [a21a2c19-fde6-4d3d-84ab-b83ac90ca000]
+26-12-27 14:33:08.378 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.370955100Z]
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [설명: 삭제할채널]
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [삭제할채널]
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:ENUM) <- [PUBLIC]
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.370955100Z]
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [ca28659b-835e-4746-b808-4bc4f08c07e4]
+26-12-27 14:33:08.378 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.370955100Z]
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [설명: 유지할채널]
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [유지할채널]
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:ENUM) <- [PUBLIC]
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.370955100Z]
+26-12-27 14:33:08.378 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [1b9a7af6-af99-4732-b4fa-e184229bbfd4]
+26-12-27 14:33:08.378 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.379 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [ca28659b-835e-4746-b808-4bc4f08c07e4]
+26-12-27 14:33:08.379 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.371953200Z]
+26-12-27 14:33:08.379 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.370955100Z]
+26-12-27 14:33:08.379 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.371953200Z]
+26-12-27 14:33:08.379 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [bb482c23-5305-43bb-8a04-cf917573f5a8]
+26-12-27 14:33:08.379 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [3512f207-48fb-41e0-9b2a-b4086f7acfdb]
+26-12-27 14:33:08.380 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.380 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [ca28659b-835e-4746-b808-4bc4f08c07e4]
+26-12-27 14:33:08.380 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.373953900Z]
+26-12-27 14:33:08.380 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.373953900Z]
+26-12-27 14:33:08.380 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.373953900Z]
+26-12-27 14:33:08.380 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [1eec9945-09c9-4732-9c88-270966aeb682]
+26-12-27 14:33:08.380 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [ce7efcfa-210a-46ff-8af6-04666de15900]
+26-12-27 14:33:08.380 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.380 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [1b9a7af6-af99-4732-b4fa-e184229bbfd4]
+26-12-27 14:33:08.380 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.373953900Z]
+26-12-27 14:33:08.380 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.373953900Z]
+26-12-27 14:33:08.380 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.373953900Z]
+26-12-27 14:33:08.380 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [bb482c23-5305-43bb-8a04-cf917573f5a8]
+26-12-27 14:33:08.380 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [ee91b968-57c3-4094-bca5-1c2066dbe54a]
+26-12-27 14:33:08.382 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    select
+        rs1_0.id,
+        rs1_0.channel_id,
+        rs1_0.created_at,
+        rs1_0.last_read_at,
+        rs1_0.updated_at,
+        rs1_0.user_id 
+    from
+        read_statuses rs1_0 
+    where
+        rs1_0.channel_id=?
+Hibernate: 
+    select
+        rs1_0.id,
+        rs1_0.channel_id,
+        rs1_0.created_at,
+        rs1_0.last_read_at,
+        rs1_0.updated_at,
+        rs1_0.user_id 
+    from
+        read_statuses rs1_0 
+    where
+        rs1_0.channel_id=?
+26-12-27 14:33:08.382 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [ca28659b-835e-4746-b808-4bc4f08c07e4]
+26-12-27 14:33:08.383 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    delete 
+    from
+        read_statuses 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        read_statuses 
+    where
+        id=?
+26-12-27 14:33:08.383 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [3512f207-48fb-41e0-9b2a-b4086f7acfdb]
+26-12-27 14:33:08.383 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    delete 
+    from
+        read_statuses 
+    where
+        id=?
+Hibernate: 
+    delete 
+    from
+        read_statuses 
+    where
+        id=?
+26-12-27 14:33:08.383 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [ce7efcfa-210a-46ff-8af6-04666de15900]
+26-12-27 14:33:08.385 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    select
+        rs1_0.id,
+        rs1_0.channel_id,
+        rs1_0.created_at,
+        rs1_0.last_read_at,
+        rs1_0.updated_at,
+        rs1_0.user_id,
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.password,
+        p1_0.id,
+        p1_0.content_type,
+        p1_0.created_at,
+        p1_0.file_name,
+        p1_0.size,
+        s1_0.id,
+        s1_0.created_at,
+        s1_0.last_active_at,
+        s1_0.updated_at,
+        s1_0.user_id,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        read_statuses rs1_0 
+    join
+        users u1_0 
+            on u1_0.id=rs1_0.user_id 
+    join
+        user_statuses s1_0 
+            on u1_0.id=s1_0.user_id 
+    left join
+        binary_contents p1_0 
+            on p1_0.id=u1_0.profile_id 
+    where
+        rs1_0.channel_id=?
+Hibernate: 
+    select
+        rs1_0.id,
+        rs1_0.channel_id,
+        rs1_0.created_at,
+        rs1_0.last_read_at,
+        rs1_0.updated_at,
+        rs1_0.user_id,
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.password,
+        p1_0.id,
+        p1_0.content_type,
+        p1_0.created_at,
+        p1_0.file_name,
+        p1_0.size,
+        s1_0.id,
+        s1_0.created_at,
+        s1_0.last_active_at,
+        s1_0.updated_at,
+        s1_0.user_id,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        read_statuses rs1_0 
+    join
+        users u1_0 
+            on u1_0.id=rs1_0.user_id 
+    join
+        user_statuses s1_0 
+            on u1_0.id=s1_0.user_id 
+    left join
+        binary_contents p1_0 
+            on p1_0.id=u1_0.profile_id 
+    where
+        rs1_0.channel_id=?
+26-12-27 14:33:08.388 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [ca28659b-835e-4746-b808-4bc4f08c07e4]
+26-12-27 14:33:08.388 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    select
+        rs1_0.id,
+        rs1_0.channel_id,
+        rs1_0.created_at,
+        rs1_0.last_read_at,
+        rs1_0.updated_at,
+        rs1_0.user_id,
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.password,
+        p1_0.id,
+        p1_0.content_type,
+        p1_0.created_at,
+        p1_0.file_name,
+        p1_0.size,
+        s1_0.id,
+        s1_0.created_at,
+        s1_0.last_active_at,
+        s1_0.updated_at,
+        s1_0.user_id,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        read_statuses rs1_0 
+    join
+        users u1_0 
+            on u1_0.id=rs1_0.user_id 
+    join
+        user_statuses s1_0 
+            on u1_0.id=s1_0.user_id 
+    left join
+        binary_contents p1_0 
+            on p1_0.id=u1_0.profile_id 
+    where
+        rs1_0.channel_id=?
+Hibernate: 
+    select
+        rs1_0.id,
+        rs1_0.channel_id,
+        rs1_0.created_at,
+        rs1_0.last_read_at,
+        rs1_0.updated_at,
+        rs1_0.user_id,
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.password,
+        p1_0.id,
+        p1_0.content_type,
+        p1_0.created_at,
+        p1_0.file_name,
+        p1_0.size,
+        s1_0.id,
+        s1_0.created_at,
+        s1_0.last_active_at,
+        s1_0.updated_at,
+        s1_0.user_id,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        read_statuses rs1_0 
+    join
+        users u1_0 
+            on u1_0.id=rs1_0.user_id 
+    join
+        user_statuses s1_0 
+            on u1_0.id=s1_0.user_id 
+    left join
+        binary_contents p1_0 
+            on p1_0.id=u1_0.profile_id 
+    where
+        rs1_0.channel_id=?
+26-12-27 14:33:08.388 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [1b9a7af6-af99-4732-b4fa-e184229bbfd4]
+26-12-27 14:33:08.417 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        binary_contents
+        (content_type, created_at, file_name, size, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        binary_contents
+        (content_type, created_at, file_name, size, id) 
+    values
+        (?, ?, ?, ?, ?)
+26-12-27 14:33:08.418 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:VARCHAR) <- [image/jpeg]
+26-12-27 14:33:08.418 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.416542900Z]
+26-12-27 14:33:08.418 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [profile.jpg]
+26-12-27 14:33:08.418 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:BIGINT) <- [1024]
+26-12-27 14:33:08.418 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [760232f9-40af-4925-85a9-11ef025f6b37]
+26-12-27 14:33:08.418 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        users
+        (created_at, email, password, profile_id, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (created_at, email, password, profile_id, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.419 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.416542900Z]
+26-12-27 14:33:08.419 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [test@example.com]
+26-12-27 14:33:08.419 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [password123!@#]
+26-12-27 14:33:08.419 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:UUID) <- [760232f9-40af-4925-85a9-11ef025f6b37]
+26-12-27 14:33:08.419 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.416542900Z]
+26-12-27 14:33:08.419 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:VARCHAR) <- [testUser]
+26-12-27 14:33:08.419 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (7:UUID) <- [689248ac-1350-4818-a7a0-fac0ab2a47f3]
+26-12-27 14:33:08.419 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        user_statuses
+        (created_at, last_active_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        user_statuses
+        (created_at, last_active_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+26-12-27 14:33:08.419 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.416542900Z]
+26-12-27 14:33:08.419 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.416542900Z]
+26-12-27 14:33:08.419 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.416542900Z]
+26-12-27 14:33:08.419 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:UUID) <- [689248ac-1350-4818-a7a0-fac0ab2a47f3]
+26-12-27 14:33:08.420 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [0c6e91c6-924e-4594-91ee-865bd938ebf0]
+26-12-27 14:33:08.420 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.420 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.417547100Z]
+26-12-27 14:33:08.420 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [설명: 채널1]
+26-12-27 14:33:08.420 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [채널1]
+26-12-27 14:33:08.420 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:ENUM) <- [PUBLIC]
+26-12-27 14:33:08.420 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.417547100Z]
+26-12-27 14:33:08.420 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [d290cd91-d9a8-4388-ad5d-1d7939658c2c]
+26-12-27 14:33:08.420 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.420 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.417547100Z]
+26-12-27 14:33:08.420 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [설명: 채널2]
+26-12-27 14:33:08.420 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [채널2]
+26-12-27 14:33:08.420 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:ENUM) <- [PRIVATE]
+26-12-27 14:33:08.420 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.417547100Z]
+26-12-27 14:33:08.420 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [91b65b9f-cb65-463c-b7c0-27cc7ac68e52]
+26-12-27 14:33:08.421 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.421 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [d290cd91-d9a8-4388-ad5d-1d7939658c2c]
+26-12-27 14:33:08.421 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.417547100Z]
+26-12-27 14:33:08.421 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-26T05:33:08.417547100Z]
+26-12-27 14:33:08.421 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.417547100Z]
+26-12-27 14:33:08.421 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [689248ac-1350-4818-a7a0-fac0ab2a47f3]
+26-12-27 14:33:08.423 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [401eb2a2-39dd-413f-96f6-5f95a0532c94]
+26-12-27 14:33:08.423 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.423 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [91b65b9f-cb65-463c-b7c0-27cc7ac68e52]
+26-12-27 14:33:08.423 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.417547100Z]
+26-12-27 14:33:08.423 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.417547100Z]
+26-12-27 14:33:08.423 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.417547100Z]
+26-12-27 14:33:08.423 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [689248ac-1350-4818-a7a0-fac0ab2a47f3]
+26-12-27 14:33:08.423 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [d4620bba-e630-4cd1-8f25-3165e94a307f]
+26-12-27 14:33:08.425 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    select
+        rs1_0.id,
+        rs1_0.channel_id,
+        rs1_0.created_at,
+        rs1_0.last_read_at,
+        rs1_0.updated_at,
+        rs1_0.user_id 
+    from
+        read_statuses rs1_0 
+    where
+        rs1_0.user_id=?
+Hibernate: 
+    select
+        rs1_0.id,
+        rs1_0.channel_id,
+        rs1_0.created_at,
+        rs1_0.last_read_at,
+        rs1_0.updated_at,
+        rs1_0.user_id 
+    from
+        read_statuses rs1_0 
+    where
+        rs1_0.user_id=?
+26-12-27 14:33:08.426 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [689248ac-1350-4818-a7a0-fac0ab2a47f3]
+26-12-27 14:33:08.455 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        binary_contents
+        (content_type, created_at, file_name, size, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        binary_contents
+        (content_type, created_at, file_name, size, id) 
+    values
+        (?, ?, ?, ?, ?)
+26-12-27 14:33:08.456 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:VARCHAR) <- [image/jpeg]
+26-12-27 14:33:08.456 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.455018400Z]
+26-12-27 14:33:08.456 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [profile.jpg]
+26-12-27 14:33:08.456 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:BIGINT) <- [1024]
+26-12-27 14:33:08.456 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [4b2e1da1-b58e-4692-9ddf-ebac0ddd8572]
+26-12-27 14:33:08.456 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        users
+        (created_at, email, password, profile_id, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (created_at, email, password, profile_id, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.456 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.455018400Z]
+26-12-27 14:33:08.456 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [test@example.com]
+26-12-27 14:33:08.456 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [password123!@#]
+26-12-27 14:33:08.456 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:UUID) <- [4b2e1da1-b58e-4692-9ddf-ebac0ddd8572]
+26-12-27 14:33:08.456 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.455018400Z]
+26-12-27 14:33:08.456 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:VARCHAR) <- [testUser]
+26-12-27 14:33:08.456 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (7:UUID) <- [15f0f964-6d01-4d45-98cb-4eb560352e55]
+26-12-27 14:33:08.457 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        user_statuses
+        (created_at, last_active_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        user_statuses
+        (created_at, last_active_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+26-12-27 14:33:08.457 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.455018400Z]
+26-12-27 14:33:08.457 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.455018400Z]
+26-12-27 14:33:08.457 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.455018400Z]
+26-12-27 14:33:08.457 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:UUID) <- [15f0f964-6d01-4d45-98cb-4eb560352e55]
+26-12-27 14:33:08.457 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [d725637a-fcf0-43e5-88e8-76bd83f4f7ce]
+26-12-27 14:33:08.457 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.457 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.455018400Z]
+26-12-27 14:33:08.457 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [설명: 공개채널]
+26-12-27 14:33:08.457 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [공개채널]
+26-12-27 14:33:08.457 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:ENUM) <- [PUBLIC]
+26-12-27 14:33:08.457 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.455018400Z]
+26-12-27 14:33:08.457 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [d135d0b1-1557-40d2-85af-28321528ffc9]
+26-12-27 14:33:08.460 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    select
+        rs1_0.id,
+        rs1_0.channel_id,
+        rs1_0.created_at,
+        rs1_0.last_read_at,
+        rs1_0.updated_at,
+        rs1_0.user_id 
+    from
+        read_statuses rs1_0 
+    where
+        rs1_0.user_id=? 
+        and rs1_0.channel_id=?
+Hibernate: 
+    select
+        rs1_0.id,
+        rs1_0.channel_id,
+        rs1_0.created_at,
+        rs1_0.last_read_at,
+        rs1_0.updated_at,
+        rs1_0.user_id 
+    from
+        read_statuses rs1_0 
+    where
+        rs1_0.user_id=? 
+        and rs1_0.channel_id=?
+26-12-27 14:33:08.460 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [15f0f964-6d01-4d45-98cb-4eb560352e55]
+26-12-27 14:33:08.460 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:UUID) <- [d135d0b1-1557-40d2-85af-28321528ffc9]
+26-12-27 14:33:08.488 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        binary_contents
+        (content_type, created_at, file_name, size, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        binary_contents
+        (content_type, created_at, file_name, size, id) 
+    values
+        (?, ?, ?, ?, ?)
+26-12-27 14:33:08.488 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:VARCHAR) <- [image/jpeg]
+26-12-27 14:33:08.488 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.487727700Z]
+26-12-27 14:33:08.488 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [profile.jpg]
+26-12-27 14:33:08.488 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:BIGINT) <- [1024]
+26-12-27 14:33:08.488 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [e584ac5b-c2f6-4fe9-a56f-3c8f9861e40a]
+26-12-27 14:33:08.489 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        users
+        (created_at, email, password, profile_id, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (created_at, email, password, profile_id, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.489 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.487727700Z]
+26-12-27 14:33:08.489 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [test@example.com]
+26-12-27 14:33:08.489 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [password123!@#]
+26-12-27 14:33:08.489 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:UUID) <- [e584ac5b-c2f6-4fe9-a56f-3c8f9861e40a]
+26-12-27 14:33:08.489 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.487727700Z]
+26-12-27 14:33:08.489 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:VARCHAR) <- [testUser]
+26-12-27 14:33:08.489 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (7:UUID) <- [252dc977-b779-4313-bd61-d80d679aa3a8]
+26-12-27 14:33:08.489 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        user_statuses
+        (created_at, last_active_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        user_statuses
+        (created_at, last_active_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+26-12-27 14:33:08.489 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.487727700Z]
+26-12-27 14:33:08.489 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.487727700Z]
+26-12-27 14:33:08.489 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.487727700Z]
+26-12-27 14:33:08.489 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:UUID) <- [252dc977-b779-4313-bd61-d80d679aa3a8]
+26-12-27 14:33:08.489 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [b9a0d912-8f04-4e9e-8f14-3c418d05509e]
+26-12-27 14:33:08.490 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.490 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.488729200Z]
+26-12-27 14:33:08.490 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [설명: 공개채널]
+26-12-27 14:33:08.490 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [공개채널]
+26-12-27 14:33:08.490 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:ENUM) <- [PUBLIC]
+26-12-27 14:33:08.490 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.488729200Z]
+26-12-27 14:33:08.490 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [5ef8a3ef-9212-4c6b-87f3-6747b4269989]
+26-12-27 14:33:08.490 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.490 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [5ef8a3ef-9212-4c6b-87f3-6747b4269989]
+26-12-27 14:33:08.490 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.488729200Z]
+26-12-27 14:33:08.490 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.488729200Z]
+26-12-27 14:33:08.490 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.488729200Z]
+26-12-27 14:33:08.490 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [252dc977-b779-4313-bd61-d80d679aa3a8]
+26-12-27 14:33:08.490 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [3812dc3d-9f3f-401e-8656-3b04c4b7e099]
+26-12-27 14:33:08.491 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    select
+        rs1_0.id,
+        rs1_0.channel_id,
+        rs1_0.created_at,
+        rs1_0.last_read_at,
+        rs1_0.updated_at,
+        rs1_0.user_id 
+    from
+        read_statuses rs1_0 
+    where
+        rs1_0.user_id=? 
+        and rs1_0.channel_id=?
+Hibernate: 
+    select
+        rs1_0.id,
+        rs1_0.channel_id,
+        rs1_0.created_at,
+        rs1_0.last_read_at,
+        rs1_0.updated_at,
+        rs1_0.user_id 
+    from
+        read_statuses rs1_0 
+    where
+        rs1_0.user_id=? 
+        and rs1_0.channel_id=?
+26-12-27 14:33:08.491 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [252dc977-b779-4313-bd61-d80d679aa3a8]
+26-12-27 14:33:08.491 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:UUID) <- [5ef8a3ef-9212-4c6b-87f3-6747b4269989]
+26-12-27 14:33:08.521 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        binary_contents
+        (content_type, created_at, file_name, size, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        binary_contents
+        (content_type, created_at, file_name, size, id) 
+    values
+        (?, ?, ?, ?, ?)
+26-12-27 14:33:08.521 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:VARCHAR) <- [image/jpeg]
+26-12-27 14:33:08.521 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.521 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [profile.jpg]
+26-12-27 14:33:08.521 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:BIGINT) <- [1024]
+26-12-27 14:33:08.521 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [5ad58a77-33b4-4f9e-b7fc-7ea1cb221af5]
+26-12-27 14:33:08.522 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        users
+        (created_at, email, password, profile_id, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (created_at, email, password, profile_id, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.522 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.522 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [user1@example.com]
+26-12-27 14:33:08.522 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [password123!@#]
+26-12-27 14:33:08.522 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:UUID) <- [5ad58a77-33b4-4f9e-b7fc-7ea1cb221af5]
+26-12-27 14:33:08.522 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.522 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:VARCHAR) <- [user1]
+26-12-27 14:33:08.522 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (7:UUID) <- [260d2482-9daa-42ff-ba43-6907dd58ddb1]
+26-12-27 14:33:08.522 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        user_statuses
+        (created_at, last_active_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        user_statuses
+        (created_at, last_active_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.519258700Z]
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:UUID) <- [260d2482-9daa-42ff-ba43-6907dd58ddb1]
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [ee1d42a3-b8e0-4c8a-8089-ba155a201280]
+26-12-27 14:33:08.523 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        binary_contents
+        (content_type, created_at, file_name, size, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        binary_contents
+        (content_type, created_at, file_name, size, id) 
+    values
+        (?, ?, ?, ?, ?)
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:VARCHAR) <- [image/jpeg]
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [profile.jpg]
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:BIGINT) <- [1024]
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [c37a12f2-21aa-4c1d-8716-13bca926c2d8]
+26-12-27 14:33:08.523 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        users
+        (created_at, email, password, profile_id, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (created_at, email, password, profile_id, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [user2@example.com]
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [password123!@#]
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:UUID) <- [c37a12f2-21aa-4c1d-8716-13bca926c2d8]
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:VARCHAR) <- [user2]
+26-12-27 14:33:08.523 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (7:UUID) <- [127db276-6fdc-496b-89ca-6a15e2b99a2c]
+26-12-27 14:33:08.524 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        user_statuses
+        (created_at, last_active_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        user_statuses
+        (created_at, last_active_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?)
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:UUID) <- [127db276-6fdc-496b-89ca-6a15e2b99a2c]
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [6a4da48b-9692-45bc-9b32-6d1dd382617a]
+26-12-27 14:33:08.524 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [설명: 공개채널]
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [공개채널]
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:ENUM) <- [PUBLIC]
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [59717593-3382-4860-a8e9-7a394a51cea7]
+26-12-27 14:33:08.524 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [59717593-3382-4860-a8e9-7a394a51cea7]
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-26T05:33:08.520260Z]
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [260d2482-9daa-42ff-ba43-6907dd58ddb1]
+26-12-27 14:33:08.524 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [16597277-b3da-4787-bf99-e954746ad65a]
+26-12-27 14:33:08.525 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        read_statuses
+        (channel_id, created_at, last_read_at, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.525 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [59717593-3382-4860-a8e9-7a394a51cea7]
+26-12-27 14:33:08.525 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.521257600Z]
+26-12-27 14:33:08.525 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.520260Z]
+26-12-27 14:33:08.525 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.521257600Z]
+26-12-27 14:33:08.525 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:UUID) <- [127db276-6fdc-496b-89ca-6a15e2b99a2c]
+26-12-27 14:33:08.525 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [6bd09343-1cba-4fe4-a82d-8a3397b0c535]
+26-12-27 14:33:08.525 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    select
+        rs1_0.id,
+        rs1_0.channel_id,
+        rs1_0.created_at,
+        rs1_0.last_read_at,
+        rs1_0.updated_at,
+        rs1_0.user_id,
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.password,
+        p1_0.id,
+        p1_0.content_type,
+        p1_0.created_at,
+        p1_0.file_name,
+        p1_0.size,
+        s1_0.id,
+        s1_0.created_at,
+        s1_0.last_active_at,
+        s1_0.updated_at,
+        s1_0.user_id,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        read_statuses rs1_0 
+    join
+        users u1_0 
+            on u1_0.id=rs1_0.user_id 
+    join
+        user_statuses s1_0 
+            on u1_0.id=s1_0.user_id 
+    left join
+        binary_contents p1_0 
+            on p1_0.id=u1_0.profile_id 
+    where
+        rs1_0.channel_id=?
+Hibernate: 
+    select
+        rs1_0.id,
+        rs1_0.channel_id,
+        rs1_0.created_at,
+        rs1_0.last_read_at,
+        rs1_0.updated_at,
+        rs1_0.user_id,
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.password,
+        p1_0.id,
+        p1_0.content_type,
+        p1_0.created_at,
+        p1_0.file_name,
+        p1_0.size,
+        s1_0.id,
+        s1_0.created_at,
+        s1_0.last_active_at,
+        s1_0.updated_at,
+        s1_0.user_id,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        read_statuses rs1_0 
+    join
+        users u1_0 
+            on u1_0.id=rs1_0.user_id 
+    join
+        user_statuses s1_0 
+            on u1_0.id=s1_0.user_id 
+    left join
+        binary_contents p1_0 
+            on p1_0.id=u1_0.profile_id 
+    where
+        rs1_0.channel_id=?
+26-12-27 14:33:08.525 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:UUID) <- [59717593-3382-4860-a8e9-7a394a51cea7]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

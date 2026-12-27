@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.sprint.mission.discodeit.repository.ChannelRepositoryTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-27T05:33:03.323Z" hostname="DESKTOP-QVVKKT4" time="4.733">
+  <properties/>
+  <testcase name="타입이 PUBLIC이거나 ID 목록에 포함된 채널을 모두 조회할 수 있다" classname="com.sprint.mission.discodeit.repository.ChannelRepositoryTest" time="0.403"/>
+  <testcase name="타입이 PUBLIC이 아니고 ID 목록이 비어있으면 비어있는 리스트를 반환한다" classname="com.sprint.mission.discodeit.repository.ChannelRepositoryTest" time="0.017"/>
+  <system-out><![CDATA[26-12-27 14:33:03.327 [Test worker] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils [ |  | ] - Could not detect default configuration classes for test class [com.sprint.mission.discodeit.repository.ChannelRepositoryTest]: ChannelRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+26-12-27 14:33:03.354 [Test worker] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper [ |  | ] - Found @SpringBootConfiguration com.sprint.mission.discodeit.DiscodeitApplication for test class com.sprint.mission.discodeit.repository.ChannelRepositoryTest
+26-12-27 14:33:03.355 [Test worker] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils [ |  | ] - Could not detect default configuration classes for test class [com.sprint.mission.discodeit.repository.ChannelRepositoryTest]: ChannelRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+26-12-27 14:33:03.357 [Test worker] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper [ |  | ] - Found @SpringBootConfiguration com.sprint.mission.discodeit.DiscodeitApplication for test class com.sprint.mission.discodeit.repository.ChannelRepositoryTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+26-12-27 14:33:03.401 [Test worker] INFO  c.s.m.d.r.ChannelRepositoryTest      [ |  | ] - Starting ChannelRepositoryTest using Java 17.0.20.1 with PID 49916 (started by JU YEUNG in C:\Users\JU YEUNG\Desktop\공부\스프린트_미션\15-sprint-mission)
+26-12-27 14:33:03.401 [Test worker] DEBUG c.s.m.d.r.ChannelRepositoryTest      [ |  | ] - Running with Spring Boot v4.1.1, Spring v7.0.9
+26-12-27 14:33:03.401 [Test worker] INFO  c.s.m.d.r.ChannelRepositoryTest      [ |  | ] - The following 1 profile is active: "test"
+26-12-27 14:33:03.699 [Test worker] INFO  o.s.d.r.c.RepositoryConfigurationDelegate [ |  | ] - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+26-12-27 14:33:03.817 [Test worker] INFO  o.s.d.r.c.RepositoryConfigurationDelegate [ |  | ] - Finished Spring Data repository scanning in 99 ms. Found 6 JPA repository interfaces.
+26-12-27 14:33:03.866 [Test worker] INFO  o.s.b.j.t.a.TestDatabaseAutoConfiguration$EmbeddedDataSourceBeanFactoryPostProcessor [ |  | ] - Replacing 'dataSource' DataSource bean with embedded version
+26-12-27 14:33:03.962 [Test worker] INFO  o.s.j.d.e.EmbeddedDatabaseFactory    [ |  | ] - Starting embedded database: url='jdbc:h2:mem:11f52d0b-1bd8-4387-9f11-9bb080bfe723;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+26-12-27 14:33:04.396 [Test worker] INFO  org.hibernate.orm.jpa                [ |  | ] - HHH008540: Processing PersistenceUnitInfo [name: default]
+26-12-27 14:33:04.503 [Test worker] INFO  org.hibernate.orm.core               [ |  | ] - HHH000001: Hibernate ORM core version 7.4.5.Final
+26-12-27 14:33:04.996 [Test worker] INFO  o.s.o.j.p.SpringPersistenceUnitInfo  [ |  | ] - No LoadTimeWeaver setup: ignoring JPA class transformer
+26-12-27 14:33:05.137 [Test worker] INFO  o.hibernate.orm.connections.pooling  [ |  | ] - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:11f52d0b-1bd8-4387-9f11-9bb080bfe723]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: 11F52D0B-1BD8-4387-9F11-9BB080BFE723/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+26-12-27 14:33:06.409 [Test worker] INFO  org.hibernate.orm.core               [ |  | ] - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+26-12-27 14:33:06.446 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    drop table if exists binary_contents cascade 
+Hibernate: 
+    drop table if exists binary_contents cascade 
+26-12-27 14:33:06.448 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    drop table if exists channels cascade 
+Hibernate: 
+    drop table if exists channels cascade 
+26-12-27 14:33:06.448 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    drop table if exists message_attachments cascade 
+Hibernate: 
+    drop table if exists message_attachments cascade 
+26-12-27 14:33:06.448 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    drop table if exists messages cascade 
+Hibernate: 
+    drop table if exists messages cascade 
+26-12-27 14:33:06.448 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    drop table if exists read_statuses cascade 
+Hibernate: 
+    drop table if exists read_statuses cascade 
+26-12-27 14:33:06.448 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    drop table if exists user_statuses cascade 
+Hibernate: 
+    drop table if exists user_statuses cascade 
+26-12-27 14:33:06.448 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    drop table if exists users cascade 
+Hibernate: 
+    drop table if exists users cascade 
+26-12-27 14:33:06.454 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    create table binary_contents (
+        created_at timestamp with time zone not null,
+        size bigint not null,
+        id uuid not null,
+        content_type varchar(100) not null,
+        file_name varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table binary_contents (
+        created_at timestamp with time zone not null,
+        size bigint not null,
+        id uuid not null,
+        content_type varchar(100) not null,
+        file_name varchar(255) not null,
+        primary key (id)
+    )
+26-12-27 14:33:06.464 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    create table channels (
+        created_at timestamp with time zone not null,
+        updated_at timestamp with time zone,
+        id uuid not null,
+        name varchar(100),
+        description varchar(500),
+        type enum ('PRIVATE','PUBLIC') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table channels (
+        created_at timestamp with time zone not null,
+        updated_at timestamp with time zone,
+        id uuid not null,
+        name varchar(100),
+        description varchar(500),
+        type enum ('PRIVATE','PUBLIC') not null,
+        primary key (id)
+    )
+26-12-27 14:33:06.465 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    create table message_attachments (
+        attachment_id uuid not null unique,
+        message_id uuid not null
+    )
+Hibernate: 
+    create table message_attachments (
+        attachment_id uuid not null unique,
+        message_id uuid not null
+    )
+26-12-27 14:33:06.467 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    create table messages (
+        created_at timestamp with time zone not null,
+        updated_at timestamp with time zone,
+        author_id uuid,
+        channel_id uuid not null,
+        id uuid not null,
+        content text not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table messages (
+        created_at timestamp with time zone not null,
+        updated_at timestamp with time zone,
+        author_id uuid,
+        channel_id uuid not null,
+        id uuid not null,
+        content text not null,
+        primary key (id)
+    )
+26-12-27 14:33:06.468 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    create table read_statuses (
+        created_at timestamp with time zone not null,
+        last_read_at timestamp with time zone not null,
+        updated_at timestamp with time zone,
+        channel_id uuid not null,
+        id uuid not null,
+        user_id uuid not null,
+        primary key (id),
+        unique (user_id, channel_id)
+    )
+Hibernate: 
+    create table read_statuses (
+        created_at timestamp with time zone not null,
+        last_read_at timestamp with time zone not null,
+        updated_at timestamp with time zone,
+        channel_id uuid not null,
+        id uuid not null,
+        user_id uuid not null,
+        primary key (id),
+        unique (user_id, channel_id)
+    )
+26-12-27 14:33:06.469 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    create table user_statuses (
+        created_at timestamp with time zone not null,
+        last_active_at timestamp with time zone not null,
+        updated_at timestamp with time zone,
+        id uuid not null,
+        user_id uuid not null unique,
+        primary key (id)
+    )
+Hibernate: 
+    create table user_statuses (
+        created_at timestamp with time zone not null,
+        last_active_at timestamp with time zone not null,
+        updated_at timestamp with time zone,
+        id uuid not null,
+        user_id uuid not null unique,
+        primary key (id)
+    )
+26-12-27 14:33:06.470 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    create table users (
+        created_at timestamp with time zone not null,
+        updated_at timestamp with time zone,
+        id uuid not null,
+        profile_id uuid unique,
+        username varchar(50) not null unique,
+        password varchar(60) not null,
+        email varchar(100) not null unique,
+        primary key (id)
+    )
+Hibernate: 
+    create table users (
+        created_at timestamp with time zone not null,
+        updated_at timestamp with time zone,
+        id uuid not null,
+        profile_id uuid unique,
+        username varchar(50) not null unique,
+        password varchar(60) not null,
+        email varchar(100) not null unique,
+        primary key (id)
+    )
+26-12-27 14:33:06.473 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    alter table if exists message_attachments 
+       add constraint FKsd1m8rb8jcpbcnb7rpdue7ctc 
+       foreign key (attachment_id) 
+       references binary_contents
+Hibernate: 
+    alter table if exists message_attachments 
+       add constraint FKsd1m8rb8jcpbcnb7rpdue7ctc 
+       foreign key (attachment_id) 
+       references binary_contents
+26-12-27 14:33:06.495 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    alter table if exists message_attachments 
+       add constraint FKj7twd218e2gqw9cmlhwvo1rth 
+       foreign key (message_id) 
+       references messages
+Hibernate: 
+    alter table if exists message_attachments 
+       add constraint FKj7twd218e2gqw9cmlhwvo1rth 
+       foreign key (message_id) 
+       references messages
+26-12-27 14:33:06.496 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    alter table if exists messages 
+       add constraint FKowtlim26svclkatusptbgi7u1 
+       foreign key (author_id) 
+       references users
+Hibernate: 
+    alter table if exists messages 
+       add constraint FKowtlim26svclkatusptbgi7u1 
+       foreign key (author_id) 
+       references users
+26-12-27 14:33:06.497 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    alter table if exists messages 
+       add constraint FK3u3ckbhwq9se1cmopk2pq05b2 
+       foreign key (channel_id) 
+       references channels
+Hibernate: 
+    alter table if exists messages 
+       add constraint FK3u3ckbhwq9se1cmopk2pq05b2 
+       foreign key (channel_id) 
+       references channels
+26-12-27 14:33:06.498 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    alter table if exists read_statuses 
+       add constraint FKa38ri44ml4gfdpklx4ahqr8gd 
+       foreign key (channel_id) 
+       references channels
+Hibernate: 
+    alter table if exists read_statuses 
+       add constraint FKa38ri44ml4gfdpklx4ahqr8gd 
+       foreign key (channel_id) 
+       references channels
+26-12-27 14:33:06.499 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    alter table if exists read_statuses 
+       add constraint FKml3k4wr9sj5yxrmj6d0aoib2e 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists read_statuses 
+       add constraint FKml3k4wr9sj5yxrmj6d0aoib2e 
+       foreign key (user_id) 
+       references users
+26-12-27 14:33:06.500 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    alter table if exists user_statuses 
+       add constraint FK4lfl3ei2ubchgcxrrpo3pw4mm 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists user_statuses 
+       add constraint FK4lfl3ei2ubchgcxrrpo3pw4mm 
+       foreign key (user_id) 
+       references users
+26-12-27 14:33:06.501 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    alter table if exists users 
+       add constraint FKtbudycgrip49xdptogmhfqnso 
+       foreign key (profile_id) 
+       references binary_contents
+Hibernate: 
+    alter table if exists users 
+       add constraint FKtbudycgrip49xdptogmhfqnso 
+       foreign key (profile_id) 
+       references binary_contents
+26-12-27 14:33:06.503 [Test worker] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean [ |  | ] - Initialized JPA EntityManagerFactory for persistence unit 'default'
+26-12-27 14:33:06.608 [Test worker] INFO  o.s.d.j.r.q.QueryEnhancerFactories   [ |  | ] - Hibernate is in classpath; If applicable, HQL parser will be used.
+26-12-27 14:33:07.630 [Test worker] INFO  c.s.m.d.r.ChannelRepositoryTest      [ |  | ] - Started ChannelRepositoryTest in 4.27 seconds (process running for 15.542)
+26-12-27 14:33:07.762 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:07.766 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:07.715635800Z]
+26-12-27 14:33:07.772 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [설명: 공개채널1]
+26-12-27 14:33:07.772 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [공개채널1]
+26-12-27 14:33:07.772 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:ENUM) <- [PUBLIC]
+26-12-27 14:33:07.772 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:07.715635800Z]
+26-12-27 14:33:07.772 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [da45c042-79ca-4446-b55a-271a56fd17e4]
+26-12-27 14:33:07.784 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:07.784 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:07.741698500Z]
+26-12-27 14:33:07.784 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [설명: 공개채널2]
+26-12-27 14:33:07.784 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [공개채널2]
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:ENUM) <- [PUBLIC]
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:07.741698500Z]
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [58f4f139-183d-486a-a29e-d29cb7d1782d]
+26-12-27 14:33:07.785 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:07.741698500Z]
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [설명: 비공개채널1]
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [비공개채널1]
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:ENUM) <- [PRIVATE]
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:07.741698500Z]
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [0b97cc6b-13fc-4d20-9467-3dee6620501c]
+26-12-27 14:33:07.785 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:07.741698500Z]
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [설명: 비공개채널2]
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [비공개채널2]
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:ENUM) <- [PRIVATE]
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:07.741698500Z]
+26-12-27 14:33:07.785 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [8d50fcfa-1cc2-416d-be16-dda1ac5bc420]
+26-12-27 14:33:07.913 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.description,
+        c1_0.name,
+        c1_0.type,
+        c1_0.updated_at 
+    from
+        channels c1_0 
+    where
+        c1_0.type=? 
+        or c1_0.id in (?)
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.description,
+        c1_0.name,
+        c1_0.type,
+        c1_0.updated_at 
+    from
+        channels c1_0 
+    where
+        c1_0.type=? 
+        or c1_0.id in (?)
+26-12-27 14:33:07.914 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:ENUM) <- [PUBLIC]
+26-12-27 14:33:07.914 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:UUID) <- [0b97cc6b-13fc-4d20-9467-3dee6620501c]
+26-12-27 14:33:08.045 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.045 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.045396400Z]
+26-12-27 14:33:08.045 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [설명: 비공개채널1]
+26-12-27 14:33:08.045 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [비공개채널1]
+26-12-27 14:33:08.045 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:ENUM) <- [PRIVATE]
+26-12-27 14:33:08.045 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.045396400Z]
+26-12-27 14:33:08.045 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [2deaf9a4-07d6-4058-870e-72488bffba1b]
+26-12-27 14:33:08.046 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        channels
+        (created_at, description, name, type, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+26-12-27 14:33:08.047 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.045396400Z]
+26-12-27 14:33:08.047 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (2:VARCHAR) <- [설명: 비공개채널2]
+26-12-27 14:33:08.047 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (3:VARCHAR) <- [비공개채널2]
+26-12-27 14:33:08.047 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (4:ENUM) <- [PRIVATE]
+26-12-27 14:33:08.047 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (5:TIMESTAMP_UTC) <- [2026-12-27T05:33:08.045396400Z]
+26-12-27 14:33:08.047 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (6:UUID) <- [06634161-300b-4fb1-978a-7fbaec105151]
+26-12-27 14:33:08.049 [Test worker] DEBUG org.hibernate.SQL                    [ |  | ] - 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.description,
+        c1_0.name,
+        c1_0.type,
+        c1_0.updated_at 
+    from
+        channels c1_0 
+    where
+        c1_0.type=? 
+        or 1=0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.created_at,
+        c1_0.description,
+        c1_0.name,
+        c1_0.type,
+        c1_0.updated_at 
+    from
+        channels c1_0 
+    where
+        c1_0.type=? 
+        or 1=0
+26-12-27 14:33:08.050 [Test worker] TRACE org.hibernate.orm.jdbc.bind          [ |  | ] - binding parameter (1:ENUM) <- [PUBLIC]
+]]></system-out>
+  <system-err><![CDATA[14:33:03,388 |-WARN in ch.qos.logback.core.joran.action.ConversionRuleAction - [converterClass] attribute is deprecated and replaced by [class]. See element [conversionRule] near line 4
+]]></system-err>
+</testsuite>
