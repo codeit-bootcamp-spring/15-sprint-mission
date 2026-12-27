@@ -12,9 +12,10 @@ import org.springframework.data.repository.query.Param;
 
 public interface MessageRepository extends JpaRepository<Message, UUID> {
 
+  boolean existsByIdAndAuthorId(UUID id, UUID authorId);
+
   @Query("SELECT m FROM Message m "
       + "LEFT JOIN FETCH m.author a "
-      + "JOIN FETCH a.status "
       + "LEFT JOIN FETCH a.profile "
       + "WHERE m.channel.id=:channelId AND m.createdAt < :createdAt")
   Slice<Message> findAllByChannelIdWithAuthor(@Param("channelId") UUID channelId,
@@ -30,4 +31,3 @@ public interface MessageRepository extends JpaRepository<Message, UUID> {
 
   void deleteAllByChannelId(UUID channelId);
 }
-
