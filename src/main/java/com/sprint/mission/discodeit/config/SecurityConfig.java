@@ -1,5 +1,7 @@
 package com.sprint.mission.discodeit.config;
 
+import com.sprint.mission.discodeit.security.LoginFailureHandler;
+import com.sprint.mission.discodeit.security.LoginSuccessHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -10,12 +12,21 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
 
+  // 핸들러는 필드가 아니라 메서드 파라미터로 받습니다.
+  // 필드로 받으면 SecurityConfig -> 핸들러 -> 서비스 -> PasswordEncoder(SecurityConfig) 순환 참조가 생깁니다.
   @Bean
-  public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+  public SecurityFilterChain securityFilterChain(HttpSecurity http,
+      LoginSuccessHandler loginSuccessHandler,
+      LoginFailureHandler loginFailureHandler) throws Exception {
     http
         // 쿠키 기반 CSRF 토큰 저장소(HttpOnly=false)와 SPA용 처리기를 한번에 설정
         .csrf(csrf -> csrf.spa())
-        // 이번 단계에서는 CSRF만 적용하므로 나머지 요청은 모두 허용
+        // 로그인 처리를 SecurityFilterChain(UsernamePasswordAuthenticationFilter)이 담당
+        .formLogin(login -> login
+            .loginProcessingUrl("/api/auth/login")
+            .successHandler(loginSuccessHandler)
+            .failureHandler(loginFailureHandler))
+        // 인가(권한) 설정 전이므로 나머지 요청은 모두 허용
         .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
     return http.build();
   }
