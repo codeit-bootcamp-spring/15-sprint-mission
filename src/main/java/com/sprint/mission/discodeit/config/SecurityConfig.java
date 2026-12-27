@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.config;
 
+import com.sprint.mission.discodeit.security.JsonAuthenticationEntryPoint;
 import com.sprint.mission.discodeit.security.LoginFailureHandler;
 import com.sprint.mission.discodeit.security.LoginSuccessHandler;
 import org.springframework.context.annotation.Bean;
@@ -17,7 +18,8 @@ public class SecurityConfig {
   @Bean
   public SecurityFilterChain securityFilterChain(HttpSecurity http,
       LoginSuccessHandler loginSuccessHandler,
-      LoginFailureHandler loginFailureHandler) throws Exception {
+      LoginFailureHandler loginFailureHandler,
+      JsonAuthenticationEntryPoint authenticationEntryPoint) throws Exception {
     http
         // 쿠키 기반 CSRF 토큰 저장소(HttpOnly=false)와 SPA용 처리기를 한번에 설정
         .csrf(csrf -> csrf.spa())
@@ -26,8 +28,13 @@ public class SecurityConfig {
             .loginProcessingUrl("/api/auth/login")
             .successHandler(loginSuccessHandler)
             .failureHandler(loginFailureHandler))
-        // 인가(권한) 설정 전이므로 나머지 요청은 모두 허용
-        .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
+        // 현재 사용자 조회만 인증 필요. 전체 인가(권한) 설정 전이므로 나머지는 모두 허용
+        .authorizeHttpRequests(auth -> auth
+            .requestMatchers("/api/auth/me").authenticated()
+            .anyRequest().permitAll())
+        // 미인증 요청은 로그인 페이지로 리다이렉트하지 않고 401로 응답
+        .exceptionHandling(handling -> handling
+            .authenticationEntryPoint(authenticationEntryPoint));
     return http.build();
   }
 

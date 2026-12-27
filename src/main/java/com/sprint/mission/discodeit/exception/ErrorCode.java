@@ -16,6 +16,7 @@ public enum ErrorCode {
 
   // Auth
   INVALID_CREDENTIALS("AUTH_001", "로그인 정보가 일치하지 않습니다.", HttpStatus.UNAUTHORIZED),
+  UNAUTHENTICATED("AUTH_002", "로그인이 필요합니다.", HttpStatus.UNAUTHORIZED),
 
   // Channel
   CHANNEL_NOT_FOUND("CHANNEL_001", "채널을 찾을 수 없습니다.", HttpStatus.NOT_FOUND),
