@@ -9,6 +9,9 @@ import java.util.List;
 import java.util.UUID;
 
 public interface ChannelRepository extends JpaRepository<Channel, UUID> {
+    @Query("select count(c) > 0 from Channel c where c.id = :id and c.type = PRIVATE")
+    boolean isPrivateChannel(@Param("id") UUID id);
+
     List<Channel> findAllByTypeEquals(ChannelType type);
 
     @Query("""
