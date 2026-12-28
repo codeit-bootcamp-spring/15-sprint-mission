@@ -20,6 +20,10 @@ public class User extends BaseUpdatableEntity {
     @Column(nullable = false, unique = true,length = 50)
     private String username;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private Role role = Role.USER;
+
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "profile_id",unique = true)
     private BinaryContent profile;
@@ -46,6 +50,10 @@ public class User extends BaseUpdatableEntity {
         this.username =name;
         this.profile=profile;
     }
+    public void updateRole(Role role) {
+        this.role = java.util.Objects.requireNonNull(role);
+    }
+
     public void setStatus(UserStatus status) {
         this.status = status;
     }

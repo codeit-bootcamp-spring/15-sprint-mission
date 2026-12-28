@@ -14,6 +14,7 @@ CREATE TABLE users(
     username varchar(50) NOT NULL UNIQUE ,
     email varchar(100) NOT NULL UNIQUE ,
     password varchar(60) NOT NULL ,
+    role varchar(20) NOT NULL DEFAULT 'USER',
     profile_id UUID UNIQUE REFERENCES binary_contents(id) ON DELETE SET NULL
 );
 
