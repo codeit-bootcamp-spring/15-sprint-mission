@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.dto.UserCreateRequest;
 import com.sprint.mission.discodeit.dto.UserDto;
+import com.sprint.mission.discodeit.entity.base.Role;
 import com.sprint.mission.discodeit.dto.UserUpdateRequest;
 import com.sprint.mission.discodeit.entity.base.BinaryContent;
 import com.sprint.mission.discodeit.entity.base.User;
@@ -14,7 +15,6 @@ import com.sprint.mission.discodeit.exception.user.DuplicateUsernameException;
 import com.sprint.mission.discodeit.mapper.UserMapper;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import com.sprint.mission.discodeit.repository.UserRepository;
-import com.sprint.mission.discodeit.repository.UserStatusRepository;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.storage.BinaryContentStorage;
 import java.util.UUID;
@@ -26,6 +26,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.Optional;
@@ -54,6 +55,8 @@ class BasicUserServiceTest {
   UserMapper userMapper;
   @Mock
   BinaryContentStorage binaryContentStorage;
+  @Mock
+  PasswordEncoder passwordEncoder;
 
   @InjectMocks
   BasicUserService userService;
@@ -125,7 +128,7 @@ class BasicUserServiceTest {
     UserUpdateRequest updateUser = new UserUpdateRequest("newUsername", "newUser@naver.com",
         "newPassword");
     UserDto userDto = new UserDto(userId, updateUser.newUsername(), updateUser.newEmail(), null,
-        true);
+        true, Role.USER);
     given(userRepository.findById(userId)).willReturn(Optional.of(user));
     given(userMapper.toDto(user)).willReturn(userDto);
     // when

@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.dto;
 
+import com.sprint.mission.discodeit.entity.base.Role;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.UUID;
 
@@ -18,6 +19,9 @@ public record UserDto(
     BinaryContentDto profile,
 
     @Schema(description = "온라인 여부")
-    Boolean online) {
+    Boolean online,
+
+    @Schema(description = "사용자 권한")
+    Role role) {
 
 }

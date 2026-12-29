@@ -15,6 +15,9 @@ import com.sprint.mission.discodeit.repository.*;
 import com.sprint.mission.discodeit.service.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import java.time.*;
 import java.util.*;
@@ -34,6 +37,7 @@ public class BasicChannelService implements ChannelService {
   private final ChannelMapper channelMapper;
   private final UserMapper userMapper;
 
+  @PreAuthorize("hasRole('CHANNEL_MANAGER')")
   public ChannelDto createPublic(PublicChannelCreateRequest request) {
     log.info("Public Channel 생성 요청 : type = PUBLIC, name = {}, desc = {}", request.name(),
         request.description());
@@ -112,8 +116,18 @@ public class BasicChannelService implements ChannelService {
   @Transactional(readOnly = true)
   public List<ChannelDto> findAllByUserId(UUID userId) {
     log.debug("채널 목록 조회 요청 : userId = {}", userId);
-    List<Channel> channels = channelRepository.findVisibleChannels(userId, ChannelType.PUBLIC);
+    // ADMIN은 참여하지 않은 private 채널까지 전부 조회
+    List<Channel> channels = isAdmin()
+        ? channelRepository.findAll()
+        : channelRepository.findVisibleChannels(userId, ChannelType.PUBLIC);
     return toChannelDto(channels);
+  }
+
+  // 요청 파라미터(userId)는 조작할 수 있으므로 로그인한 사용자의 권한으로 판단
+  private boolean isAdmin() {
+    Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+    return authentication != null && authentication.getAuthorities().stream()
+        .anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
   }
 
   private List<ChannelDto> toChannelDto(List<Channel> channels) {
@@ -158,6 +172,7 @@ public class BasicChannelService implements ChannelService {
   }
 
 
+  @PreAuthorize("hasRole('CHANNEL_MANAGER')")
   public ChannelDto update(UUID channelId, ChannelUpdateRequest request) {
     log.info("채널 정보 수정 요청 : channelId = {}, 수정정보(이름) = {}, 수정정보(설명) = {}", channelId,
         request.name(), request.description());
@@ -169,6 +184,7 @@ public class BasicChannelService implements ChannelService {
     return channelMapper.toDto(channelRepository.save(channel));
   }
 
+  @PreAuthorize("hasRole('CHANNEL_MANAGER') or @channelSecurity.isNotPublic(#id)")
   public void delete(UUID id) {
     log.info("채널 삭제 요청 = channelId = {}", id);
     for (Message message : messageRepository.findAllByChannelId(id)) {

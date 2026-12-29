@@ -6,7 +6,6 @@ import com.sprint.mission.discodeit.exception.binaryContent.InvalidImageContentT
 import com.sprint.mission.discodeit.exception.binaryContent.MissingFileNameException;
 import com.sprint.mission.discodeit.exception.user.UserProfileNotFoundException;
 import com.sprint.mission.discodeit.service.UserService;
-import com.sprint.mission.discodeit.service.UserStatusService;
 import com.sprint.mission.discodeit.storage.BinaryContentStorage;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -30,7 +29,6 @@ import java.util.UUID;
 public class UserController {
 
   private final UserService userService;
-  private final UserStatusService userStatusService;
   private final BinaryContentStorage binaryContentStorage;
 
   public static final List<String> ALLOWED_EXTENSIONS = List.of("jpg", "jpeg", "png", "gif");
@@ -134,13 +132,6 @@ public class UserController {
   @GetMapping("/findAll")
   public ResponseEntity<List<UserDto>> findAll() {
     return ResponseEntity.ok().body(userService.findAll());
-  }
-
-  @Tag(name = "특정 User의 온라인 상태 수정")
-  @PatchMapping("/{userId}/userStatus")
-  public ResponseEntity<UserStatusDto> update(@PathVariable("userId") UUID userId) {
-    UserStatusDto status = userStatusService.updateByUserId(userId);
-    return ResponseEntity.ok().body(status);
   }
 
 }

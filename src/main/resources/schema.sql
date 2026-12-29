@@ -16,18 +16,10 @@ create table users
     username   varchar(50)  not null unique,
     email      varchar(100) not null unique,
     password   varchar(60)  not null,
+    role       varchar(20)  not null,
     profile_id uuid         REFERENCES binary_contents (id) on delete set null unique
 );
 
-
-create table user_statuses
-(
-    id             uuid primary key,
-    created_at     timestamptz not null,
-    updated_at     timestamptz,
-    user_id        uuid REFERENCES users (id) on delete cascade unique,
-    last_active_at timestamptz not null
-);
 
 create table channels
 (

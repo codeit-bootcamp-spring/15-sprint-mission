@@ -16,6 +16,10 @@ public enum ErrorCode {
 
   // Auth
   INVALID_CREDENTIALS("AUTH_001", "로그인 정보가 일치하지 않습니다.", HttpStatus.UNAUTHORIZED),
+  UNAUTHENTICATED("AUTH_002", "로그인이 필요합니다.", HttpStatus.UNAUTHORIZED),
+  ACCESS_DENIED("AUTH_003", "권한이 없습니다.", HttpStatus.FORBIDDEN),
+  INVALID_CSRF_TOKEN("AUTH_004", "CSRF 토큰이 없거나 맞지 않습니다.", HttpStatus.FORBIDDEN),
+  SESSION_EXPIRED("AUTH_005", "세션이 만료되었습니다. 다시 로그인해 주세요.", HttpStatus.UNAUTHORIZED),
 
   // Channel
   CHANNEL_NOT_FOUND("CHANNEL_001", "채널을 찾을 수 없습니다.", HttpStatus.NOT_FOUND),
@@ -39,11 +43,7 @@ public enum ErrorCode {
 
   // ReadStatus
   READ_STATUS_NOT_FOUND("READ_001", "존재하지 않는 상태입니다.", HttpStatus.NOT_FOUND),
-  READ_STATUS_ALREADY_EXISTS("READ_002", "이미 존재하는 읽음 상태입니다.", HttpStatus.CONFLICT),
-
-  // UserStatus
-  USER_STATUS_NOT_FOUND("USER_STATUS_001", "사용자의 접속 상태를 찾을 수 없습니다.", HttpStatus.NOT_FOUND),
-  USER_STATUS_ALREADY_EXISTS("USER_STATUS_002", "이미 존재하는 접속 상태입니다.", HttpStatus.CONFLICT);
+  READ_STATUS_ALREADY_EXISTS("READ_002", "이미 존재하는 읽음 상태입니다.", HttpStatus.CONFLICT);
 
   private final String code;
 

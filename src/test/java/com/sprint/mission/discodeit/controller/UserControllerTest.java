@@ -9,9 +9,9 @@ import static org.mockito.ArgumentMatchers.any;
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.dto.UserCreateRequest;
 import com.sprint.mission.discodeit.dto.UserDto;
+import com.sprint.mission.discodeit.entity.base.Role;
 import com.sprint.mission.discodeit.exception.user.UserNotFoundException;
 import com.sprint.mission.discodeit.service.UserService;
-import com.sprint.mission.discodeit.service.UserStatusService;
 import com.sprint.mission.discodeit.storage.BinaryContentStorage;
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
@@ -39,8 +39,6 @@ class UserControllerTest {
   @MockitoBean
   UserService userService;
   @MockitoBean
-  UserStatusService userStatusService;
-  @MockitoBean
   BinaryContentStorage binaryContentStorage;
 
   @Test
@@ -52,7 +50,7 @@ class UserControllerTest {
         "username",
         "user@naver.com",
         null,
-        false
+        false, Role.USER
     );
     String json = """
         {
@@ -113,33 +111,4 @@ class UserControllerTest {
         .andDo(print())
         .andExpect(status().isOk());
   }
-
-  @Test
-  @DisplayName("특정 User의 온라인 상태 수정")
-  void user_status_find_success_case() throws Exception {
-    // given
-    UUID userId = UUID.randomUUID();
-    // when & then
-    mockMvc.perform(patch("/api/users/{userId}/userStatus", userId))
-        .andExpect(status().isOk());
-    verify(userStatusService).updateByUserId(userId);
-  }
-
-  @Test
-  @DisplayName("존재하지 않는 사용자 요청 시 404 반환")
-  void update_userNotFound() throws Exception {
-    // given
-    UUID userId = UUID.randomUUID();
-
-    when(userStatusService.updateByUserId(userId))
-        .thenThrow(new UserNotFoundException(userId));
-
-    // when & then
-    mockMvc.perform(patch("/api/users/{userId}/userStatus", userId))
-        .andExpect(status().isNotFound());
-
-    verify(userStatusService).updateByUserId(userId);
-  }
-
-
 }

@@ -17,6 +17,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -85,6 +86,7 @@ public class BasicMessageService implements MessageService {
     return pageResponseMapper.fromSlice(dtoSlice, MessageDto::createdAt);
   }
 
+  @PreAuthorize("@messageSecurity.isAuthor(#messageId, principal.userDto.id)")
   public MessageDto update(UUID messageId, MessageUpdateRequest request) {
     log.info("메세지 수정 요청 : messageId = {}, updateContent = {}", messageId, request.content());
     Message message = messageRepository.findById(messageId)
@@ -95,6 +97,7 @@ public class BasicMessageService implements MessageService {
     return messageMapper.toDto(messageRepository.save(message));
   }
 
+  @PreAuthorize("@messageSecurity.isAuthor(#messageId, principal.userDto.id)")
   public void delete(UUID messageId) {
     log.info("메세지 삭제 요청 : messageId = {}", messageId);
     Message message = messageRepository.findById(messageId)

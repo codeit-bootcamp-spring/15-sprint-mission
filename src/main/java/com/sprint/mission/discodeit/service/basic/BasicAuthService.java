@@ -1,17 +1,17 @@
 package com.sprint.mission.discodeit.service.basic;
 
-import com.sprint.mission.discodeit.dto.*;
-import com.sprint.mission.discodeit.entity.base.*;
-import com.sprint.mission.discodeit.exception.auth.InvalidCredentialsException;
-import com.sprint.mission.discodeit.exception.userStatus.UserStatusNotFoundException;
+import com.sprint.mission.discodeit.dto.UserDto;
+import com.sprint.mission.discodeit.dto.UserRoleUpdateRequest;
+import com.sprint.mission.discodeit.entity.base.User;
+import com.sprint.mission.discodeit.exception.user.UserNotFoundException;
 import com.sprint.mission.discodeit.mapper.UserMapper;
-import com.sprint.mission.discodeit.repository.*;
-import com.sprint.mission.discodeit.service.*;
+import com.sprint.mission.discodeit.repository.UserRepository;
+import com.sprint.mission.discodeit.security.UserSessions;
+import com.sprint.mission.discodeit.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
-
-import java.util.*;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
@@ -21,23 +21,20 @@ import org.springframework.transaction.annotation.Transactional;
 public class BasicAuthService implements AuthService {
 
   private final UserRepository users;
-  private final UserStatusRepository statuses;
   private final UserMapper userMapper;
+  private final UserSessions userSessions;
 
-  public UserDto login(LoginRequest request) {
-    log.info("로그인 입력 정보 : userName : {} ", request.username());
-    Optional<User> result = users.findByUsername(request.username());
-    if (result.isEmpty() || !result.get().getPassword().equals(request.password())) {
-      throw new InvalidCredentialsException(request.username());
+  @PreAuthorize("hasRole('ADMIN')")
+  @Override
+  public UserDto updateRole(UserRoleUpdateRequest request) {
+    User user = users.findById(request.userId())
+        .orElseThrow(() -> new UserNotFoundException(request.userId()));
+    if (user.getRole() != request.newRole()) {
+      user.updateRole(request.newRole());
+      // 예전 권한이 남은 세션을 만료시켜 다시 로그인하게 합니다.
+      userSessions.expire(user.getId());
     }
-    User user = result.get();
-    log.info("로그인 userName : {}", user.getUsername());
-    UserStatus userStatus = statuses.findByUserId(user.getId())
-        .orElseThrow(() -> UserStatusNotFoundException.byUserId(user.getId()));
-    userStatus.update();
-    statuses.save(userStatus);
-    log.info("유저 로그인 완료 : userName = {}", user.getUsername());
+    log.info("사용자 권한 변경 : userId = {}, newRole = {}", user.getId(), request.newRole());
     return userMapper.toDto(user);
   }
-
 }

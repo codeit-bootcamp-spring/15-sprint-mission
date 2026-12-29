@@ -13,15 +13,14 @@ public interface ReadStatusRepository extends JpaRepository<ReadStatus, UUID> {
 
   List<ReadStatus> findAllByUserId(UUID userId);
 
-  @EntityGraph(attributePaths = {"user", "user.profile", "user.status"})
+  @EntityGraph(attributePaths = {"user", "user.profile"})
   List<ReadStatus> findAllByChannelId(UUID channelId);
 
   Optional<ReadStatus> findByUserIdAndChannelId(UUID userId, UUID channelId);
 
   @EntityGraph(attributePaths = {
       "user",
-      "user.profile",
-      "user.status"
+      "user.profile"
   })
   List<ReadStatus> findAllByChannelIdIn(List<UUID> channelIds);
 

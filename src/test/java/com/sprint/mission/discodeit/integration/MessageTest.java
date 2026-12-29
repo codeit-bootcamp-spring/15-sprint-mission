@@ -2,6 +2,8 @@ package com.sprint.mission.discodeit.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
@@ -22,9 +24,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -33,11 +38,15 @@ import org.springframework.transaction.annotation.Transactional;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@WithMockUser(roles = "ADMIN")
+@Import(SecurityMockMvcConfig.class)
 @Transactional
 class MessageTest {
 
   @Autowired
   private MockMvc mockMvc;
+  @Autowired
+  private UserDetailsService userDetailsService;
 
   @Autowired
   private MessageRepository messageRepository;
@@ -65,7 +74,7 @@ class MessageTest {
         MediaType.APPLICATION_JSON_VALUE,
         json.getBytes(StandardCharsets.UTF_8)
     );
-    MvcResult result = mockMvc.perform(multipart("/api/users")
+    MvcResult result = mockMvc.perform(multipart("/api/users").with(csrf())
             .file(request))
         .andExpect(status().isCreated())
         .andReturn();
@@ -81,7 +90,7 @@ class MessageTest {
           "description": "channelDesc"
         }
         """;
-    MvcResult result = mockMvc.perform(post("/api/channels/public")
+    MvcResult result = mockMvc.perform(post("/api/channels/public").with(csrf())
             .contentType(MediaType.APPLICATION_JSON)
             .content(json))
         .andExpect(status().isCreated())
@@ -105,7 +114,7 @@ class MessageTest {
         MediaType.APPLICATION_JSON_VALUE,
         json.getBytes(StandardCharsets.UTF_8)
     );
-    MvcResult result = mockMvc.perform(multipart("/api/messages")
+    MvcResult result = mockMvc.perform(multipart("/api/messages").with(csrf())
             .file(request))
         .andExpect(status().isCreated())
         .andReturn();
@@ -134,7 +143,7 @@ class MessageTest {
     // given
     long beforeCount = messageRepository.count();
     // when & then
-    mockMvc.perform(multipart("/api/messages"))
+    mockMvc.perform(multipart("/api/messages").with(csrf()))
         .andExpect(status().isBadRequest());
     assertThat(messageRepository.count()).isEqualTo(beforeCount);
   }
@@ -152,7 +161,8 @@ class MessageTest {
         }
         """;
     // when & then
-    mockMvc.perform(patch("/api/messages/{messageId}", messageId)
+    mockMvc.perform(patch("/api/messages/{messageId}", messageId).with(csrf())
+            .with(user(userDetailsService.loadUserByUsername("user01")))
             .contentType(MediaType.APPLICATION_JSON)
             .content(json))
         .andExpect(status().isOk())
@@ -169,6 +179,7 @@ class MessageTest {
   @DisplayName("메시지 수정 실패 - 존재하지 않는 메시지")
   void message_update_fail_not_found() throws Exception {
     // given
+    createUser();
     UUID messageId = UUID.randomUUID();
     String json = """
         {
@@ -176,7 +187,8 @@ class MessageTest {
         }
         """;
     // when & then
-    mockMvc.perform(patch("/api/messages/{messageId}", messageId)
+    mockMvc.perform(patch("/api/messages/{messageId}", messageId).with(csrf())
+            .with(user(userDetailsService.loadUserByUsername("user01")))
             .contentType(MediaType.APPLICATION_JSON)
             .content(json))
         .andExpect(status().isNotFound());
@@ -191,7 +203,8 @@ class MessageTest {
     UUID channelId = createChannel();
     UUID messageId = createMessage(authorId, channelId);
     // when & then
-    mockMvc.perform(delete("/api/messages/{messageId}", messageId))
+    mockMvc.perform(delete("/api/messages/{messageId}", messageId).with(csrf())
+            .with(user(userDetailsService.loadUserByUsername("user01"))))
         .andExpect(status().isNoContent());
 
     entityManager.flush();

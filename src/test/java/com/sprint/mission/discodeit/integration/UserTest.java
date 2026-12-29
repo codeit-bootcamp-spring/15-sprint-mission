@@ -2,6 +2,8 @@ package com.sprint.mission.discodeit.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasItems;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
@@ -18,9 +20,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -29,11 +34,15 @@ import org.springframework.transaction.annotation.Transactional;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@WithMockUser(roles = "ADMIN")
+@Import(SecurityMockMvcConfig.class)
 @Transactional
 public class UserTest {
 
   @Autowired
   private MockMvc mockMvc;
+  @Autowired
+  private UserDetailsService userDetailsService;
   @Autowired
   private UserRepository userRepository;
 
@@ -60,7 +69,7 @@ public class UserTest {
   }
 
   private UUID createUser(String username, String email) throws Exception {
-    MvcResult result = mockMvc.perform(multipart("/api/users")
+    MvcResult result = mockMvc.perform(multipart("/api/users").with(csrf())
             .file(userRequest(username, email)))
         .andExpect(status().isCreated())
         .andReturn();
@@ -87,7 +96,7 @@ public class UserTest {
         json.getBytes(StandardCharsets.UTF_8)
     );
     // when & then
-    mockMvc.perform(multipart("/api/users")
+    mockMvc.perform(multipart("/api/users").with(csrf())
             .file(request))
         .andExpect(status().isCreated())
         .andExpect(jsonPath("$.id").exists())
@@ -101,7 +110,7 @@ public class UserTest {
   @DisplayName("사용자 생성 실패 - 필수 요청 데이터 누락")
   void user_create_fail_missing_request() throws Exception {
     // when & then
-    mockMvc.perform(multipart("/api/users"))
+    mockMvc.perform(multipart("/api/users").with(csrf()))
         .andExpect(status().isBadRequest());
   }
 
@@ -112,7 +121,7 @@ public class UserTest {
     createUser("user01", "user@naver.com");
     long beforeCount = userRepository.count();
     // when & then
-    mockMvc.perform(multipart("/api/users")
+    mockMvc.perform(multipart("/api/users").with(csrf())
             .file(userRequest("user02", "user@naver.com")))
         .andExpect(status().isConflict());
     assertThat(userRepository.count()).isEqualTo(beforeCount);
@@ -124,7 +133,8 @@ public class UserTest {
     // given
     UUID userId = createUser("user01", "user01@naver.com");
     // when & then
-    mockMvc.perform(delete("/api/users/{userId}", userId))
+    mockMvc.perform(delete("/api/users/{userId}", userId).with(csrf())
+            .with(user(userDetailsService.loadUserByUsername("user01"))))
         .andExpect(status().isNoContent());
     assertThat(userRepository.existsById(userId)).isFalse();
   }

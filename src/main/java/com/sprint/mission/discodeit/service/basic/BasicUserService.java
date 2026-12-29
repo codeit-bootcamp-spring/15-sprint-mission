@@ -12,8 +12,9 @@ import com.sprint.mission.discodeit.service.*;
 import com.sprint.mission.discodeit.storage.BinaryContentStorage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
-import java.time.*;
 import java.util.*;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,9 +26,9 @@ public class BasicUserService implements UserService {
 
   private final UserRepository users;
   private final BinaryContentRepository binaries;
-  private final UserStatusRepository statuses;
   private final UserMapper userMapper;
   private final BinaryContentStorage binaryContentStorage;
+  private final PasswordEncoder passwordEncoder;
 
   public UserDto create(UserCreateRequest request, BinaryContentCreateRequest profile) {
     log.info("유저 생성 요청 : username = {}, userEmail = {}, profile = {}", request.username(),
@@ -43,10 +44,9 @@ public class BasicUserService implements UserService {
     if (image != null) {
       binaries.save(image);
     }
-    User user = new User(request.username(), request.email(), request.password(),
+    User user = new User(request.username(), request.email(),
+        passwordEncoder.encode(request.password()),
         image == null ? null : image);
-    UserStatus status = new UserStatus(user, Instant.now());
-    user.setStatus(status);
     users.save(user);
     log.info("유저 생성 완료 : userId = {}, userName = {}, userEmail = {}", user.getId(),
         user.getUsername(), user.getEmail());
@@ -68,6 +68,7 @@ public class BasicUserService implements UserService {
     return result;
   }
 
+  @PreAuthorize("#userId == principal.userDto.id")
   public UserDto update(UUID userId, UserUpdateRequest request,
       BinaryContentCreateRequest profile) {
     log.info("유저 정보 수정 요청 : userId = {}, newUserName = {}, newUserEmail = {}, profile = {}", userId,
@@ -88,7 +89,9 @@ public class BasicUserService implements UserService {
       binaries.save(image);
     }
     // 2. DTO의 새 값을 기존 User에 반영합니다.
-    user.update(request.newUsername(), request.newEmail(), request.newPassword());
+    String newPassword = request.newPassword() == null ? null
+        : passwordEncoder.encode(request.newPassword());
+    user.update(request.newUsername(), request.newEmail(), newPassword);
     if (image != null) {
       user.replaceProfile(image);
     }
@@ -101,6 +104,7 @@ public class BasicUserService implements UserService {
     return userDto;
   }
 
+  @PreAuthorize("#id == principal.userDto.id")
   public void delete(UUID id) {
     log.info("유저 삭제 요청 : userId = {}", id);
     // 1. 사용자에게 연결된 프로필 ID를 확보합니다.
@@ -110,12 +114,7 @@ public class BasicUserService implements UserService {
     if (user.getProfile() != null) {
       binaries.deleteById(user.getProfile().getId());
     }
-    // 3. 접속 상태의 ID는 사용자 ID와 다릅니다.
-    Optional<UserStatus> status = statuses.findByUserId(id);
-    if (status.isPresent()) {
-      statuses.deleteById(status.get().getId());
-    }
-    // 4. 관련 데이터 정리 후 사용자를 삭제합니다.
+    // 3. 관련 데이터 정리 후 사용자를 삭제합니다.
     users.deleteById(id);
     log.info("유저 삭제 완료 : userId = {}", id);
   }
